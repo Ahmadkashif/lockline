@@ -4,61 +4,61 @@ Lockline demo. Whisper base.en hears, Qwen2.5-0.5B words the sentence, Kokoro-82
 call x01, simulated caller, invented prices, on 8 logical CPUs that share physical cores with other work
    3.5 s  heard  High am locked out, it's a car.
           said   What is your address?
-          answer after 40664 ms
+          answer after 1863 ms
    7.2 s  heard  I'm at 92 Cinder Lane.
           said   Is it a standard key, a chip key, or a keyless fob?
-          answer after 40439 ms
-   9.0 s  [interrupted: the agent goes quiet]
-   9.0 s  heard  It's a standard key.
+          answer after 1879 ms
+   8.9 s  [interrupted: the agent goes quiet]
+   8.9 s  heard  It's a standard key.
           said   That will be 75 dollars, and the locksmith will call you back within 10 minutes.  [cut off]
-          answer after 9286 ms
+          answer after 2026 ms
   14.1 s  heard  Wait, sorry it's a chip key.
           said   That will be 140 dollars, and the locksmith will call you back within 10 minutes.
-          answer after 9069 ms
-  17.8 s  heard  Okay, that works. Thank you.
+          answer after 2907 ms
+  17.7 s  heard  Okay, that works. Thank you.
           said   Thanks, we have you at 92 Cinder Lane. Goodbye.
-          answer after 10407 ms
+          answer after 3226 ms
 ticket: 92 Cinder Lane, car, chip key
 barge-in: quiet 22 ms after the caller's first sound
-event loop: worst delay 59 ms, 4 over 50 ms; deepest speaker queue 400 ms; tasks left over 0
+event loop: worst delay 17 ms, 0 over 50 ms; deepest speaker queue 400 ms; tasks left over 0
 
 job ticket: 92 Cinder Lane, car, chip key, quote and callback right (140 dollars, 10 minutes)
 
 where the time went, from the caller's last word:
 
-  turn 1: first sound after 40664 ms
+  turn 1: first sound after 1863 ms
     waiting for the end of the turn ############### 882 ms
-    speech to text                       ######################################## 2380 ms
-    model, first piece                                                           ################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################ 34569 ms
-    voice, first piece                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ######################################################## 3384 ms
-    into the speaker                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     # 29 ms
+    speech to text                       ##### 301 ms
+    model, first piece                        ###### 340 ms
+    voice, first piece                              ############### 897 ms
+    into the speaker                                               # 23 ms
 
-  turn 2: first sound after 40439 ms
+  turn 2: first sound after 1879 ms
     waiting for the end of the turn ############### 877 ms
-    speech to text                       ###################### 1321 ms
-    model, first piece                                         ############################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################## 34461 ms
-    voice, first piece                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ######################################################################## 4328 ms
-    into the speaker                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 # 32 ms
+    speech to text                       #### 236 ms
+    model, first piece                       ####### 411 ms
+    voice, first piece                              ############### 893 ms
+    into the speaker                                               # 41 ms
 
-  turn 3: first sound after 9286 ms
+  turn 3: first sound after 2026 ms
     waiting for the end of the turn ############### 885 ms
-    speech to text                       ########################### 1637 ms
-    model, first piece                                              ####################################################### 3324 ms
-    voice, first piece                                                                                                      ################################################################## 3985 ms
-    into the speaker                                                                                                                                                                          # 35 ms
+    speech to text                       ### 203 ms
+    model, first piece                      ######## 470 ms
+    voice, first piece                              ################# 1019 ms
+    into the speaker                                                 # 29 ms
 
-  turn 4: first sound after 9069 ms
-    waiting for the end of the turn ############### 886 ms
-    speech to text                       ################# 1029 ms
-    model, first piece                                    ################################################### 3069 ms
-    voice, first piece                                                                                       ############################################################################# 4627 ms
-    into the speaker                                                                                                                                                                       # 37 ms
+  turn 4: first sound after 2907 ms
+    waiting for the end of the turn ############### 887 ms
+    speech to text                       #### 268 ms
+    model, first piece                        ######## 494 ms
+    voice, first piece                                ############################## 1802 ms
+    into the speaker                                                                # 36 ms
 
-  turn 5: first sound after 10407 ms
-    waiting for the end of the turn ############### 885 ms
-    speech to text                       ######################### 1518 ms
-    model, first piece                                            ################################################### 3059 ms
-    voice, first piece                                                                                               ############################################################################################ 5491 ms
-    into the speaker                                                                                                                                                                                             # 34 ms
+  turn 5: first sound after 3226 ms
+    waiting for the end of the turn ############## 865 ms
+    speech to text                       ##### 270 ms
+    model, first piece                       ################### 1115 ms
+    voice, first piece                                          ########################## 1534 ms
+    into the speaker                                                                     # 21 ms
 
 recording: p16_agent/outputs/demo_call.wav (caller left, agent right)

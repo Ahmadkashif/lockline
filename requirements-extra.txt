@@ -1,1 +1,2 @@
 # Extra packages this build installed into the shared voicelab environment, pinned, one per line.
+# None: everything was already there. Model downloads are listed in README.md and NOTICE.md.

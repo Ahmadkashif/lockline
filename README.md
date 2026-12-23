@@ -8,7 +8,14 @@ P16 of a 20-build voice AI portfolio: **Bare-metal Voice Agent**. Written with C
 
 **The problem, in their words** (paraphrased from research notes): "Every call I miss with my hands in a door goes to a fake-local call-centre network."
 
-**Status:** Built and tested on simulated calls. **It misses its speed target.** The middle turn takes 4.2 s to answer and the target is 3 s. Not ready for a real line.
+**Status:** Built and tested on simulated calls. Not ready for a real line.
+
+**The number:** from the caller's last word to the first audible answer, p50 over the 20 test calls:
+
+- **4.2 s** in the official run, on busy cores. The target is 3 s, so it is **missed**.
+- **2.0 s** in a repeat with the same frozen settings and the other builds paused.
+
+**The flaw to know about:** "mm-hmm" and "okay" mean "go on", but they stop the agent every time (8 of 8).
 
 ## What it does
 
@@ -22,23 +29,35 @@ All names, streets and prices are invented. The attorney-general cases about loc
 
 ## Results on the 20 test calls
 
-Run once, after every setting was chosen on other calls. Callers are clean synthetic voices. Ranges are 95% intervals. **Every speed was measured on 8 logical CPUs that share physical cores with other work.**
+The settings were chosen on other calls and then frozen. Callers are clean synthetic voices. Ranges are 95% intervals. **Every speed was measured on 8 logical CPUs that share physical cores with other work.**
 
-| Measure | Result | Range | Target |
+| Measure | Official run | Repeat, same frozen settings, other builds paused | Target |
 |---|---|---|---|
-| Last word to first audible answer, p50, 81 turns | **4.2 s** | 3.6 to 4.9 | 3 s, missed |
-| The same, p95 | **7.2 s** | 6.2 to 8.0 | none |
-| Calls with the right price and callback time | 20 of 20 | 84% to 100% | none |
-| Addresses exactly right | 17 of 20 | 64% to 95% | none |
-| Agent quiet within 300 ms of an interruption | 21 of 21 | 85% to 100% | 9 of 10, met |
-| Worst event-loop delay | 115 ms, 19 over the limit | | 50 ms, missed |
-| Tasks left running after a call | 0 | | 0, met |
+| First audible answer, p50 | **4.2 s** (3.6 to 4.9) | 2.0 s (1.9 to 2.1) | 3 s |
+| The same, p95 | **7.2 s** (6.2 to 8.0) | 3.2 s (2.9 to 3.5) | none |
+| Turns | 81 | 80 | 50 |
+| Right price and callback time | 20 of 20 (84% to 100%) | 20 of 20 | none |
+| Addresses exactly right | 17 of 20 (64% to 95%) | 18 of 20 | none |
+| Worst event-loop delay | 115 ms, 19 over the limit | 31 ms, none over | 50 ms |
+| Tasks left running after a call | 0 | 0 | 0 |
 
-- **The cores were busy.** The load was 6.9 to 15.6 during the test calls. The same settings gave a p50 of 2.4 s on six dev calls, at a load of 4.6 to 5.9. All three model stages were about twice as slow on test. Load is the likely cause. I did not prove it.
-- **Where the time goes** in a middle test turn: speech to text 560 ms, the model's first clause 1186 ms, the voice's first clause 2082 ms. The 865 ms wait for the end of the turn runs at the same time as that work.
-- **Two calls ended with no address saved.** Whisper wrote "515, Saffron Boulevard" and "4,310 anchorway", and the address rule did not match either. The agent asked once more, then went on. It still said "we have you at the address you gave". That is a real bug. I left it in, because it was found on the test calls. The third address had one wrong word.
-- **Interruptions:** 30 trials. In 9 the agent was already silent when the caller began, so there was nothing to stop. My first count called those wins. They are left out now.
-- **It stops too easily.** "Mm-hmm" stopped it 4 of 4 times and "okay" 4 of 4. A cough stopped it 0 of 4.
+The official run: load 6.9 to 15.6. One of the 20 calls (t20) overlapped extra processes from another build. It stays the official result, and the two runs are never mixed.
+
+**What the repeat shows: shared CPUs can double a voice agent's response time.** Nothing changed but the neighbours. On the 77 turns that match one to one, the median turn came 2.1 s sooner, and 76 of the 77 were faster. All three model stages got faster together. The machine's state during the repeat is in `p16_agent/outputs/run_repeat_machine.txt`. It is one repeat, run in two sittings (18 calls, then 2).
+
+- **Where the time goes** in a middle turn, official then repeat: speech to text 560 and 242 ms, the model's first clause 1186 and 452 ms, the voice's first clause 2082 and 940 ms. The 865 ms wait for the end of the turn runs at the same time as that work.
+- **Two official calls ended with no address saved.** Whisper wrote "515, Saffron Boulevard" and "4,310 anchorway", and the address rule matched neither. The agent asked once more, then went on. It still said "we have you at the address you gave". That is a real bug. I left it in, because it was found on the test calls. The third address had one wrong word.
+
+**Interruptions**
+
+| | First run | Repeat, with the trial fixed |
+|---|---|---|
+| Quiet within 300 ms (target 9 of 10) | 21 of 21 valid trials | **30 of 30** (89% to 100%), median 101 ms, worst 141 ms |
+| Trials left out | 9 of 30 | 0 |
+| Stopped by "mm-hmm" or "okay" (it should not) | 8 of 8 | **8 of 8** |
+| Stopped by a cough (it should not) | 0 of 4 | 0 of 4 |
+
+In 9 trials of the first run the agent was already silent when the caller began, so there was nothing to stop. My first count called those wins. Now each trial waits until the agent is audible.
 
 ![Waterfall](p16_agent/outputs/waterfall.png)
 
