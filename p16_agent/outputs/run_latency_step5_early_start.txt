@@ -1,0 +1,32 @@
+$ ./vl -m p16_agent latency --name step5_early_start --split dev --limit 6 --config baseline --streaming on --stt-window-s 10 --trim on --first-piece clause --early all
+step5_early_start: 6 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 38%, load 4.7
+d01  quote right  worst stall 6 ms  answers in ms: 1483 2254 2544 3166
+d02  quote right  worst stall 9 ms  answers in ms: 1502 1899 2532 2895
+d03  quote right  worst stall 5 ms  answers in ms: 1564 2107 2404 2319
+d04  quote right  worst stall 7 ms  answers in ms: 1534 2316 2726 3586
+d05  quote right  worst stall 10 ms  answers in ms: 1421 2163 2817 2996
+after: cores0-7 busy 38%, load 4.9
+
+== step5_early_start: last word to first audible answer, 20 turns in 5 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   2318 ms  (95% interval 2241 to 2430)
+p95   3187 ms  (95% interval 2900 to 3586)
+quotes right 5 of 5 (95% interval 57% to 100%), addresses right 3 of 5
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 10 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name step5_early_start --split dev --limit 6 --config baseline --streaming on --stt-window-s 10 --trim on --first-piece clause --early all
+step5_early_start: 1 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 38%, load 6.0
+d06  quote right  worst stall 9 ms  answers in ms: 2538 2407 2860 3660
+after: cores0-7 busy 38%, load 5.8
+
+== step5_early_start: last word to first audible answer, 24 turns in 6 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   2405 ms  (95% interval 2286 to 2541)
+p95   3523 ms  (95% interval 2981 to 3660)
+quotes right 6 of 6 (95% interval 61% to 100%), addresses right 4 of 6
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 10 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+all calls done

@@ -1,0 +1,11 @@
+$ ./vl -m p16_agent steps --names step0_baseline step1_streaming step2_short_window step3_trim step4_first_clause step5_early_start step6_stop_500 step7_voice_8_threads 
+one change at a time, dev calls, on 8 logical CPUs that share physical cores with other work
+step                     turns   p50 ms   p95 ms   change on the same turns
+step0_baseline              24     5503     7077                           
+step1_streaming             24     5053     7424          -89 (-379 to +21)
+step2_short_window          24     4474     6008       -700 (-1020 to -580)
+step3_trim                  24     3976     6227        -333 (-529 to -157)
+step4_first_clause          24     3246     4147      -1030 (-1380 to -200)
+step5_early_start           24     2405     3523        -670 (-821 to -620)
+step6_stop_500              24     2704     3756        +370 (+300 to +421)
+step7_voice_8_threads       16     2720     3716         +30 (-140 to +121)

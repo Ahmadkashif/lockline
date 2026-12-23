@@ -15,7 +15,7 @@ from p16_agent import FRAME_MS, SAMPLE_RATE_HZ
 from p16_agent.stages import SpeechEvent
 
 PAUSE_MS = 200
-STOP_MS = 500
+STOP_MS = 800                           # patient, and free: early work fills the wait (see the step table)
 SILERO_WINDOW = 512                     # 32 ms, the only size the 16 kHz model takes
 SILERO_ON, SILERO_OFF = 0.5, 0.35
 

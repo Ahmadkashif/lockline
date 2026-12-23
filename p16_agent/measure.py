@@ -153,6 +153,19 @@ def print_summary(name: str) -> dict:
     return s
 
 
+def print_steps(names: list[str]) -> None:
+    """Add one change at a time. The gain is the median over the same turns of the same calls."""
+    runs = [{(t["call"], t["step"]): t["answer_ms"] for t in load_turns(paths(n)[0]) if t["answer_ms"]} for n in names]
+    print(f"one change at a time, dev calls, on {SHARED_CORES}\n{'step':<24}{'turns':>6}{'p50 ms':>9}{'p95 ms':>9}{'change on the same turns':>27}")
+    for i, (name, run) in enumerate(zip(names, runs)):
+        values, gain = list(run.values()), ""
+        if i:
+            pairs = [run[k] - runs[i - 1][k] for k in run if k in runs[i - 1]]
+            low, high = interval([[p] for p in pairs], np.median)
+            gain = f"{np.median(pairs):+.0f} ({low:+.0f} to {high:+.0f})"
+        print(f"{name:<24}{len(values):>6}{np.median(values):>9.0f}{np.percentile(values, 95):>9.0f}{gain:>27}")
+
+
 # ---- barge-in --------------------------------------------------------------------------------
 
 def cough(random) -> bytes:
@@ -167,9 +180,9 @@ def one_breath(call: dict) -> dict:
     return call | {"opening": f"I'm locked out of my {truth['place']} at {truth['address']}. It's a {truth['lock']}."}
 
 
-def run_barge(trials: int, quiet_trials: int, config: Config, split: str = "test", minutes: float = 2.4) -> list[dict]:
+def run_barge(trials: int, quiet_trials: int, config: Config, split: str = "test", minutes: float = 2.4, name: str = "barge") -> list[dict]:
     """The caller talks over the quote at a random moment. Then sounds that should not stop the agent."""
-    path = RESULTS / "barge.jsonl"
+    path = RESULTS / f"{name}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = load_turns(path)
     calls = [one_breath(c) for c in load_calls(split) if c["truth"]["price"]]

@@ -57,6 +57,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--which", nargs="*", choices=("queue", "unbounded", "cancel", "blocking"), default=[])
     p = sub.add_parser("waterfall", help="where the time goes, from saved runs")
     p.add_argument("--names", nargs="+", required=True)
+    p = sub.add_parser("steps", help="saved runs side by side, each against the one before")
+    p.add_argument("--names", nargs="+", required=True)
     p = sub.add_parser("call", help="one scripted call, live")
     p.add_argument("--id", default="d01")
     p.add_argument("--interrupt-after", type=float, metavar="S", help="talk over the quote after this many seconds")
@@ -73,6 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--split", choices=("dev", "test"), default="dev")
     p = sub.add_parser("barge", help="how fast the agent goes quiet")
     p.add_argument("--trials", type=int, default=30)
+    p.add_argument("--name", default="barge")
     p.add_argument("--quiet-trials", type=int, default=12)
     p.add_argument("--split", choices=("dev", "test"), default="test")
     p.add_argument("--minutes", type=float, default=2.4)
@@ -115,6 +118,9 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "drills":
         from p16_agent.drills import run
         run(args.which)
+    elif args.command == "steps":
+        from p16_agent.measure import print_steps
+        print_steps(args.names)
     elif args.command == "waterfall":
         from p16_agent.waterfall import run
         run(args.names)
@@ -129,4 +135,4 @@ def main(argv: list[str] | None = None) -> None:
         quotes(args)
     elif args.command == "barge":
         from p16_agent.measure import print_barge, run_barge
-        print_barge(run_barge(args.trials, args.quiet_trials, config_from(args), args.split, args.minutes))
+        print_barge(run_barge(args.trials, args.quiet_trials, config_from(args), args.split, args.minutes, args.name))

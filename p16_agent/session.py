@@ -38,7 +38,7 @@ class Config:
 
 
 # The starting point: nothing overlaps, long wait, whole sentences.
-BASELINE = Config(stt_window_s=30, stop_ms=800, early="none", streaming=False, first_piece="sentence", trim=False)
+BASELINE = Config(stt_window_s=30, early="none", streaming=False, first_piece="sentence", trim=False)
 TUNED = Config()
 CONFIGS = {"baseline": BASELINE, "streaming": replace(BASELINE, streaming=True), "tuned": TUNED}
 

@@ -1,0 +1,32 @@
+$ ./vl -m p16_agent latency --name step3_trim --split dev --limit 6 --config baseline --streaming on --stt-window-s 10 --trim on
+step3_trim: 6 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'none', 'streaming': True, 'first_piece': 'sentence', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 37%, load 4.1
+d01  quote right  worst stall 8 ms  answers in ms: 2223 4113 5344 3966
+d02  quote right  worst stall 5 ms  answers in ms: 2263 3679 5352 3535
+d03  quote right  worst stall 5 ms  answers in ms: 2224 3727 4963 3279
+d04  quote right  worst stall 8 ms  answers in ms: 1994 3896 4828 3986
+after: cores0-7 busy 37%, load 4.2
+
+== step3_trim: last word to first audible answer, 16 turns in 4 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   3811 ms  (95% interval 3607 to 3976)
+p95   5346 ms  (95% interval 4957 to 5352)
+quotes right 4 of 4 (95% interval 51% to 100%), addresses right 2 of 4
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 8 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name step3_trim --split dev --limit 6 --config baseline --streaming on --stt-window-s 10 --trim on
+step3_trim: 2 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'none', 'streaming': True, 'first_piece': 'sentence', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 48%, load 6.2
+d05  quote right  worst stall 7 ms  answers in ms: 2882 4443 6657 5475
+d06  quote right  worst stall 50 ms  answers in ms: 3598 4427 6320 5700
+after: cores0-7 busy 42%, load 7.1
+
+== step3_trim: last word to first audible answer, 24 turns in 6 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   3976 ms  (95% interval 3679 to 4443)
+p95   6227 ms  (95% interval 5287 to 6657)
+quotes right 6 of 6 (95% interval 61% to 100%), addresses right 4 of 6
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 50 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+all calls done
