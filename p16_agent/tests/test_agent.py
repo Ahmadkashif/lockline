@@ -197,3 +197,46 @@ def test_the_greeting_can_be_interrupted():
         await asyncio.gather(agent.run(greeting=tone(4.0)), caller())
     asyncio.run(main())
     assert agent.barge_ins[0]["dropped_ms"] > 0 and len(agent.turns) == 1
+
+
+def test_the_demo_prints_a_waterfall_for_every_answer(monkeypatch, capsys):
+    """It once crashed after the call, because the turn's answer time was missing from the saved fields."""
+    from types import SimpleNamespace
+
+    from p16_agent import demo
+    from p16_agent.trace import TurnTrace
+
+    turn = TurnTrace(1, 10.0, 10.2, 10.8, 10.5, 10.6, 10.9, 11.9, 12.0, step="quote", said="75 dollars, 10 minutes")
+    ticket = SimpleNamespace(address="92 Cinder Lane", place="car", lock="chip key")
+    agent = SimpleNamespace(turns=[turn], dialogue=SimpleNamespace(ticket=ticket))
+    monkeypatch.setattr(demo, "play_call", lambda *args: (agent, None))
+    demo.run(None, "unused.wav", audio=False)
+    assert "turn 1: first sound after 2000 ms" in capsys.readouterr().out
+
+
+def test_an_agent_that_was_already_silent_is_not_a_stop():
+    from p16_agent.measure import talking
+
+    rows = [{"kind": "interrupt", "stopped": True, "stop_ms": 100.0}, {"kind": "interrupt", "stopped": True, "stop_ms": -40.0},
+            {"kind": "interrupt", "stopped": False}, {"kind": "cough", "stopped": False}]
+    assert talking(rows) == [rows[0], rows[2]]
+
+
+def test_a_trial_interrupts_only_while_the_agent_is_audible():
+    """The first barge-in run let 9 of 30 callers begin in a silence."""
+    from p16_agent.caller import while_talking
+
+    async def go():
+        line = SimLine()
+        clock = asyncio.create_task(line.run())
+        # 300 ms of sound, a 400 ms gap, then sound again. The offset lands in the gap.
+        pcm = asyncio.create_task(line.play(tone(0.3) + bytes(2 * int(0.4 * SAMPLE_RATE_HZ)) + tone(1.0)))
+        ready = await while_talking(line, 0.4)
+        began, _ = line.say(tone(0.2))
+        await asyncio.sleep(0.15)
+        gap_over = line.sounds[0] + 0.7
+        for task in (clock, pcm):
+            task.cancel()
+        return ready, began - gap_over, line.last_sound() - began
+    ready, after_gap_s, still_talking_s = asyncio.run(go())
+    assert ready and -0.05 < after_gap_s < 0.1 and still_talking_s > 0.05

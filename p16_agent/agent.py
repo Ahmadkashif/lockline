@@ -266,7 +266,7 @@ class Agent:
             await self.line.drain()
             reply.trace.t_filler_start = self.line.first_sound_after(mark) or 0.0
 
-    # [S6b] The gate: early work may be finished, but it is not heard until the turn is over.
+    # [S15] The gate: early work may be finished, but it is not heard until the turn is over.
     async def _send(self, reply: Reply, pcm: bytes) -> None:
         await reply.confirmed.wait()
         if reply.first_mark is None:

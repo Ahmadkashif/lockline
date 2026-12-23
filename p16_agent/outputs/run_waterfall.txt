@@ -1,0 +1,24 @@
+$ ./vl -m p16_agent waterfall --names step0_baseline step5_early_start test_final
+
+step0_baseline: p50 5503 ms, p95 7077 ms, 24 turns
+  waiting for the end of the turn  from      0 to    866 ms      866 ms
+  speech to text                   from    866 to   1857 ms      991 ms
+  model, first piece               from   1857 to   2954 ms     1097 ms
+  voice, first piece               from   2954 to   5148 ms     2195 ms
+  into the speaker                 from   5148 to   5503 ms      354 ms
+
+step5_early_start: p50 2405 ms, p95 3523 ms, 24 turns
+  waiting for the end of the turn  from      0 to    864 ms      864 ms
+  speech to text                   from    284 to    590 ms      307 ms
+  model, first piece               from    590 to   1114 ms      523 ms
+  voice, first piece               from   1114 to   2376 ms     1262 ms
+  into the speaker                 from   2376 to   2405 ms       30 ms
+
+test_final: p50 4156 ms, p95 7158 ms, 81 turns
+  waiting for the end of the turn  from      0 to    865 ms      865 ms
+  speech to text                   from    289 to    850 ms      560 ms
+  model, first piece               from    850 to   2036 ms     1186 ms
+  voice, first piece               from   2036 to   4118 ms     2082 ms
+  into the speaker                 from   4118 to   4156 ms       38 ms
+
+saved p16_agent/outputs/waterfall.png

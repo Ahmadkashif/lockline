@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from p16_agent import OUTPUT_DIR, SAMPLE_RATE_HZ, SEED, SHARED_CORES
-from p16_agent.caller import clip, load_calls, prepare, voice_for
+from p16_agent.caller import clip, load_calls, prepare, voice_for, while_talking
 from p16_agent.lockout import LockoutDialogue
 from p16_agent.numbers import numbers_in
 from p16_agent.probe import busy
@@ -181,7 +181,7 @@ def one_breath(call: dict) -> dict:
 
 
 def run_barge(trials: int, quiet_trials: int, config: Config, split: str = "test", minutes: float = 2.4, name: str = "barge") -> list[dict]:
-    """The caller talks over the quote at a random moment. Then sounds that should not stop the agent."""
+    """The caller talks over the quote at a random moment while it is audible. Then sounds that should not stop the agent."""
     path = RESULTS / f"{name}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = load_turns(path)
@@ -209,14 +209,21 @@ async def _barge_trial(i: int, quiet: bool, call: dict, noise: bytes, noise_name
     after_s = float(np.random.default_rng([SEED, i]).uniform(0.3, 2.5))
     seen = {}
 
+    async def make_noise(line):
+        seen["over_sound"] = await while_talking(line, after_s)
+        line.say(noise)
+
     def on_event(kind, data):
         if kind == "speaking" and quiet and "noise" not in seen:
-            seen["noise"] = asyncio.get_running_loop().call_later(after_s, lambda: seen["agent"].line.say(noise))
+            seen["noise"] = asyncio.get_running_loop().create_task(make_noise(seen["agent"].line))
         if kind in ("answered", "turn") and (quiet or data.interrupted):
             seen["agent"].line.hang_up()
     agent_ready = lambda agent: seen.__setitem__("agent", agent)
-    agent, caller = await run_call(call, models, config, None if quiet else after_s, on_event, agent_ready)
-    row = {"trial": i, "kind": noise_name if quiet else "interrupt", "after_s": round(after_s, 2), "stopped": bool(agent.barge_ins)}
+    agent, caller = await run_call(call, models, config, None if quiet else after_s, on_event, agent_ready, over_sound=True)
+    if quiet and "noise" in seen:
+        seen["noise"].cancel()
+    row = {"trial": i, "kind": noise_name if quiet else "interrupt", "after_s": round(after_s, 2), "stopped": bool(agent.barge_ins),
+           "over_sound": seen.get("over_sound", False) if quiet else bool(caller.interruptions)}
     if agent.barge_ins and not quiet:
         first, began = agent.barge_ins[0], caller.interruptions[0]
         row |= {"stop_ms": round((first["last_sound"] - began) * 1000, 1), "noticed_ms": round((first["noticed"] - began) * 1000, 1),
@@ -224,13 +231,20 @@ async def _barge_trial(i: int, quiet: bool, call: dict, noise: bytes, noise_name
     return row
 
 
+def talking(rows: list[dict]) -> list[dict]:
+    """Trials where the agent was making sound when the caller began. In the others it was already silent, so there was nothing to stop."""
+    return [r for r in rows if r["kind"] == "interrupt" and (not r["stopped"] or r["stop_ms"] > 0)]
+
+
 def print_barge(rows: list[dict]) -> None:
-    real, quiet = [r for r in rows if r["kind"] == "interrupt"], [r for r in rows if r["kind"] != "interrupt"]
+    every, quiet = [r for r in rows if r["kind"] == "interrupt"], [r for r in rows if r["kind"] != "interrupt"]
+    real = talking(rows)
     times = [r["stop_ms"] for r in real if r["stopped"]]
     good = sum(t <= STOP_LIMIT_MS for t in times)
     low, high = wilson(good, len(real))
-    print(f"\n== barge-in: caller's first sound to the agent's last, {len(real)} trials, on {SHARED_CORES} ==")
-    print(f"quiet within {STOP_LIMIT_MS} ms in {good} of {len(real)} (95% interval {low:.0%} to {high:.0%}), median {np.median(times):.0f} ms, worst {max(times):.0f} ms, never stopped {len(real) - len(times)}")
+    print(f"\n== barge-in: caller's first sound to the agent's last, {len(every)} trials, on {SHARED_CORES} ==")
+    print(f"{len(every) - len(real)} trials left out: the agent was in a pause or had just finished when the caller began, so there was no sound to stop")
+    print(f"quiet within {STOP_LIMIT_MS} ms in {good} of the other {len(real)} (95% interval {low:.0%} to {high:.0%}), median {np.median(times):.0f} ms, worst {max(times):.0f} ms, never stopped {len(real) - len(times)}")
     print(f"typical share of the wait: noticing it took a median of {np.median([r['noticed_ms'] for r in real if r['stopped']]):.0f} ms")
     for name in sorted({r["kind"] for r in quiet}):
         group = [r for r in quiet if r["kind"] == name]

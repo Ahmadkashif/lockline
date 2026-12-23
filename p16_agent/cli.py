@@ -50,7 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--hour", type=int, default=14, help="hour of the day, for the night fee")
     add_knobs(p)
     p = sub.add_parser("probe", help="time each model stage alone")
-    p.add_argument("--stage", choices=("tts", "stt", "llm", "voices"), required=True)
+    p.add_argument("--stage", choices=("tts", "stt", "llm", "voices", "windows"), required=True)
     p.add_argument("--threads", type=int, nargs="+", default=[4])
     p.add_argument("--repeats", type=int, default=5)
     p = sub.add_parser("drills", help="four asyncio exercises")

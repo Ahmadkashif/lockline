@@ -1,0 +1,2 @@
+$ ./vl -m p16_agent quotes --split test
+typed calls, test: quotes right 20 of 20 (95% interval 84% to 100%), addresses right 20, 911 said first in 2

@@ -110,7 +110,33 @@ def compare_voices() -> None:
     stt.close()
 
 
+def probe_windows(threads: int) -> None:
+    """Whisper on every dev line, by model size and by how much audio it reads."""
+    from p16_agent.caller import clip, lines_of, load_calls, prepare, voice_for
+    from p16_agent.stt import Whisper
+
+    calls = load_calls("dev")
+    prepare(calls)
+    clips = [(text, clip(text, voice_for(c["id"]))) for c in calls for text in lines_of(c)[:5]]
+    plain = lambda text: re.sub(r"[^a-z0-9 ]", "", text.lower())
+    for size, window_s in (("base.en", 30), ("base.en", 10), ("tiny.en", 30), ("tiny.en", 10)):
+        whisper, times, wrong = Whisper(size, threads=threads, window_s=window_s), [], []
+        whisper.recognize(clips[0][1])
+        for text, pcm in clips:
+            begin = time.perf_counter()
+            heard = whisper.recognize(pcm)
+            times.append((time.perf_counter() - begin) * 1000)
+            if plain(heard) != plain(text):
+                wrong.append((text, heard))
+        print(f"whisper {size} reading {window_s} s: median {np.median(times):5.0f} ms  worst {max(times):5.0f} ms  "
+              f"word for word {len(clips) - len(wrong)} of {len(clips)}  looped and read again {whisper.retries}")
+        for text, heard in wrong[:4]:
+            print(f"    said {text!r}  heard {heard!r}")
+        whisper.close()
+
+
 def run(stage: str, threads: list[int], repeats: int) -> None:
     print(f"== {stage}, each alone, on {SHARED_CORES} ==\n{busy()}")
-    {"tts": probe_tts, "stt": probe_stt, "llm": probe_llm}[stage](threads, repeats) if stage != "voices" else compare_voices()
+    stages = {"tts": probe_tts, "stt": probe_stt, "llm": probe_llm, "voices": lambda *_: compare_voices(), "windows": lambda *_: probe_windows(threads[0])}
+    stages[stage](threads, repeats)
     print(busy())

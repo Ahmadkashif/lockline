@@ -27,9 +27,9 @@ def run(config, save: str, audio: bool, interrupt_after_s: float = INTERRUPT_AFT
     print(f"\njob ticket: {agent.dialogue.ticket.address}, {agent.dialogue.ticket.place}, {agent.dialogue.ticket.lock}, "
           f"quote and callback {'right' if quote_right(turns, truth) else 'WRONG'} ({truth['price']} dollars, {truth['callback']} minutes)")
     print("\nwhere the time went, from the caller's last word:")
-    for turn in turns:
-        if turn["answer_ms"] and turn["t_tts_first_audio"]:
-            print(f"\n  turn {turn['turn']}: first sound after {turn['answer_ms']:.0f} ms\n{text_waterfall(turn)}")
+    for trace, turn in zip(agent.turns, turns):
+        if trace.answer_ms and trace.t_tts_first_audio:
+            print(f"\n  turn {trace.turn}: first sound after {trace.answer_ms:.0f} ms\n{text_waterfall(turn)}")
     print(f"\nrecording: {save} (caller left, agent right)")
     if audio and shutil.which("aplay"):
         subprocess.run(["aplay", "-q", save], check=False)

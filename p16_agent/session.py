@@ -94,11 +94,11 @@ class DeafOnce:
         return "" if self.calls == 1 else await self.stt.transcribe(pcm)
 
 
-async def run_call(call: dict, models: Models, config: Config, interrupt_after_s: float | None = None, on_event=None, agent_ready=None):
+async def run_call(call: dict, models: Models, config: Config, interrupt_after_s: float | None = None, on_event=None, agent_ready=None, over_sound: bool = False):
     """One scripted call in real time. Returns the agent and the caller."""
     inject = config.inject
     line = SimLine(ahead_frames=None if inject == "unbounded-queue" else SPEAKER_AHEAD_FRAMES, echo=ECHO_GAIN if inject == "echo" else 0.0)
-    caller = ScriptedCaller(call, line, interrupt_after_s)
+    caller = ScriptedCaller(call, line, interrupt_after_s, over_sound)
 
     def tell(kind, data):
         caller.on_event(kind, data)

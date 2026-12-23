@@ -83,6 +83,12 @@ class Playback:
     def first_sound_after(self, mark: int) -> float | None:
         return self.sounds[mark] if mark < len(self.sounds) else None
 
+    def talking_on(self, ahead_frames: int = 10) -> bool:
+        """Audible right now, and at least 200 ms more sound is waiting: silence soon after this can only be a stop."""
+        now = bool(self.sounds) and time.monotonic() - self.sounds[-1] < 2 * TICK_S
+        later = np.frombuffer(b"".join(list(self.waiting)[ahead_frames:]), dtype="<i2") / 32768
+        return now and len(later) > 0 and first_sound(later) < len(later)
+
     def last_sound(self) -> float:
         """When the last audible frame finished."""
         return self.sounds[-1] + TICK_S if self.sounds else 0.0

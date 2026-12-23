@@ -61,11 +61,24 @@ def prepare(calls: list[dict]) -> None:
     _speaker.cache_clear()
 
 
+async def while_talking(line, after_s: float, give_up_s: float = 6.0) -> bool:
+    """Wait for the agent's first sound, then `after_s`, then for a moment when it is audibly speaking."""
+    mark, begin = line.mark(), asyncio.get_running_loop().time()
+    while line.first_sound_after(mark) is None and asyncio.get_running_loop().time() - begin < give_up_s:
+        await asyncio.sleep(0.005)
+    await asyncio.sleep(after_s)
+    while not line.talking_on():
+        if asyncio.get_running_loop().time() - begin > after_s + give_up_s:
+            return False
+        await asyncio.sleep(0.005)
+    return True
+
+
 class ScriptedCaller:
     """Listens for the agent's events and speaks into the line."""
 
-    def __init__(self, call: dict, line, interrupt_after_s: float | None = None):
-        self.call, self.line, self.interrupt_after_s = call, line, interrupt_after_s
+    def __init__(self, call: dict, line, interrupt_after_s: float | None = None, over_sound: bool = False):
+        self.call, self.line, self.interrupt_after_s, self.over_sound = call, line, interrupt_after_s, over_sound
         self.random = np.random.default_rng([SEED, int(call["id"][1:])])
         self.events: asyncio.Queue = asyncio.Queue()
         self.stopped_at: float | None = None
@@ -89,7 +102,11 @@ class ScriptedCaller:
             if kind == "ready":
                 self._speak(last)
             elif kind == "speaking" and self.interrupt_after_s is not None and data == "quote":
-                await asyncio.sleep(self.interrupt_after_s)
+                if self.over_sound:
+                    if not await while_talking(self.line, self.interrupt_after_s):
+                        continue
+                else:
+                    await asyncio.sleep(self.interrupt_after_s)
                 self.interrupt_after_s, last = None, INTERRUPTIONS[self.call["truth"]["place"]]
                 self.interruptions.append(self._speak(last))
             elif kind == "answered":

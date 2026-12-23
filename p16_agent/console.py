@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 import soundfile
@@ -75,6 +77,9 @@ def play_call(call_id: str, config, interrupt_after_s: float | None, save: str |
     if save:
         Path(save).parent.mkdir(parents=True, exist_ok=True)
         soundfile.write(save, agent.line.stereo(), SAMPLE_RATE_HZ)
+        zero = agent.line.clock(0.0)
+        turns = [asdict(t) | {"gap": [round(t.t_speech_end - zero, 3), round(t.t_playback_start - zero, 3)]} for t in agent.turns]
+        Path(save).with_suffix(".json").write_text(json.dumps({"turns": turns, "interrupted_at": [round(b - zero, 3) for b in caller.interruptions]}))
     sys.stdout.flush()
     return agent, caller
 

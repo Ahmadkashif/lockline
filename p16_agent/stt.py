@@ -55,7 +55,7 @@ class Whisper:
                                             condition_on_previous_text=False, without_timestamps=True)
         return " ".join(s.text.strip() for s in segments).strip()
 
-    # [S8b] Whisper pads every clip to 30 s and reads all of it. A 3 s answer does not need 27 s of silence.
+    # [S16] Whisper pads every clip to 30 s and reads all of it. A 3 s answer does not need 27 s of silence.
     def _short_window(self, audio: np.ndarray) -> str:
         padded = np.pad(audio, (0, self.window_s * SAMPLE_RATE_HZ - len(audio)))
         mel = self.model.feature_extractor(padded)[:, :self.window_s * FRAMES_PER_S]
