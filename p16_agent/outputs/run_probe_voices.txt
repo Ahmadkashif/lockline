@@ -1,0 +1,6 @@
+$ ./vl -m p16_agent probe --stage voices
+== voices, each alone, on 8 logical CPUs that share physical cores with other work ==
+cores0-7 busy 43%, load 8.8
+kokoro full: transcript match 0.953 over 8 sentences, worst 0.789
+kokoro 8bit: transcript match 0.963 over 8 sentences, worst 0.789
+cores0-7 busy 40%, load 8.5

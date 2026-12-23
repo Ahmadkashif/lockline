@@ -1,0 +1,28 @@
+$ ./vl -m p16_agent probe --stage tts --threads 2 4 6 8 --repeats 3
+== tts, each alone, on 8 logical CPUs that share physical cores with other work ==
+cores0-7 busy 41%, load 5.3
+kokoro full 2 threads  median   1099 ms   worst   1107 ms   for 1.73 s of sound  What address are you at?
+kokoro full 2 threads  median   1647 ms   worst   1729 ms   for 2.40 s of sound  That will be 85 dollars,
+kokoro full 2 threads  median   1955 ms   worst   2017 ms   for 2.73 s of sound  Is it your car, your home, or a business?
+kokoro full 4 threads  median   1071 ms   worst   1112 ms   for 1.73 s of sound  What address are you at?
+kokoro full 4 threads  median   1218 ms   worst   1223 ms   for 2.40 s of sound  That will be 85 dollars,
+kokoro full 4 threads  median   1311 ms   worst   1421 ms   for 2.73 s of sound  Is it your car, your home, or a business?
+kokoro full 6 threads  median    825 ms   worst    829 ms   for 1.73 s of sound  What address are you at?
+kokoro full 6 threads  median   1207 ms   worst   1208 ms   for 2.40 s of sound  That will be 85 dollars,
+kokoro full 6 threads  median   1379 ms   worst   1451 ms   for 2.73 s of sound  Is it your car, your home, or a business?
+kokoro full 8 threads  median    752 ms   worst    762 ms   for 1.73 s of sound  What address are you at?
+kokoro full 8 threads  median   1086 ms   worst   1154 ms   for 2.40 s of sound  That will be 85 dollars,
+kokoro full 8 threads  median   1325 ms   worst   1407 ms   for 2.73 s of sound  Is it your car, your home, or a business?
+kokoro 8bit 2 threads  median   1269 ms   worst   1274 ms   for 1.73 s of sound  What address are you at?
+kokoro 8bit 2 threads  median   1978 ms   worst   2204 ms   for 2.35 s of sound  That will be 85 dollars,
+kokoro 8bit 2 threads  median   2611 ms   worst   2863 ms   for 2.70 s of sound  Is it your car, your home, or a business?
+kokoro 8bit 4 threads  median   1172 ms   worst   1176 ms   for 1.73 s of sound  What address are you at?
+kokoro 8bit 4 threads  median   1788 ms   worst   1892 ms   for 2.35 s of sound  That will be 85 dollars,
+kokoro 8bit 4 threads  median   2393 ms   worst   2684 ms   for 2.70 s of sound  Is it your car, your home, or a business?
+kokoro 8bit 6 threads  median   1103 ms   worst   1154 ms   for 1.73 s of sound  What address are you at?
+kokoro 8bit 6 threads  median   1787 ms   worst   1820 ms   for 2.35 s of sound  That will be 85 dollars,
+kokoro 8bit 6 threads  median   1720 ms   worst   1889 ms   for 2.70 s of sound  Is it your car, your home, or a business?
+kokoro 8bit 8 threads  median    844 ms   worst    875 ms   for 1.73 s of sound  What address are you at?
+kokoro 8bit 8 threads  median   1306 ms   worst   1309 ms   for 2.35 s of sound  That will be 85 dollars,
+kokoro 8bit 8 threads  median   1608 ms   worst   1818 ms   for 2.70 s of sound  Is it your car, your home, or a business?
+cores0-7 busy 40%, load 8.7

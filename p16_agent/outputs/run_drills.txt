@@ -1,0 +1,6 @@
+$ ./vl -m p16_agent drills
+limit 2:  deepest queue 1, oldest piece waited 0.28 s. put() waits, so the voice slows to the speaker's pace
+no limit: deepest queue 16, oldest piece waited 1.53 s. After an interruption all of that is stale
+cancel:   right after cancel(): done is False; cancelled; cleaned up; after awaiting it: done is True, cancelled is True
+blocking: 300 ms of work on the loop: every other task froze for 292 ms
+blocking: 300 ms of work in a thread: every other task froze for 2 ms

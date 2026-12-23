@@ -1,0 +1,14 @@
+    0.00 MB  f3bc3821e9fc76a2  whisper-base.en/config.json
+  145.22 MB  2a166925539a1600  whisper-base.en/model.bin
+    2.13 MB  929c5252409436dc  whisper-base.en/tokenizer.json
+    0.42 MB  ff77588746d3a259  whisper-base.en/vocabulary.txt
+    0.00 MB  14b1b421a90349bc  whisper-tiny.en/config.json
+   75.54 MB  1a5afae06a4db91c  whisper-tiny.en/model.bin
+    2.13 MB  929c5252409436dc  whisper-tiny.en/tokenizer.json
+    0.42 MB  ff77588746d3a259  whisper-tiny.en/vocabulary.txt
+    0.52 MB  d583ccff3cdca2f7  voices/af_heart.bin
+    0.52 MB  1d1f21dd8da39c30  voices/am_michael.bin
+    0.52 MB  f69d836209b78eb8  voices/af_bella.bin
+    0.52 MB  fcf73c989033e923  voices/am_puck.bin
+   92.36 MB  fbae9257e1e05ffc  kokoro-8bit.onnx
+  320.31 MB in total

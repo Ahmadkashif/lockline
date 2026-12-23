@@ -1,6 +1,6 @@
 # Lockline build plan (P16 Bare-metal Voice Agent)
 
-Written 23 Dec 2026, before any code. Status: waiting for approval.
+Written 23 Dec 2026, before any code. Status: approved on 23 Dec, with the 8-bit Kokoro and a separate line for fixed filler sentences.
 
 Figures marked **measured** come from a short probe on 23 Dec or from an earlier build's saved output. Figures marked **estimate** are to be replaced by real runs. All speed figures are from 8 logical CPUs that share physical cores with other work.
 

@@ -1,0 +1,168 @@
+"""The pipeline with fake stages: order, overlap, cancellation, shutdown."""
+import ast
+import asyncio
+import time
+
+import numpy as np
+import pytest
+
+from p16_agent import PACKAGE_DIR, SAMPLE_RATE_HZ
+from p16_agent.agent import Settings, State
+from p16_agent.line import Playback, SimLine
+from p16_agent.tests.fakes import FakeBrain, FakeDialogue, FakeStt, FakeVoice, build, call, tone
+from p16_agent.voice import first_sound, last_sound
+
+
+async def one_turn(agent):
+    _, agent.stop = agent.line.say(tone(0.6))
+    agent.caller_stopped_at = lambda: agent.stop
+    while not agent.turns:
+        await asyncio.sleep(0.02)
+
+
+def test_one_turn_and_no_orphan_tasks():
+    agent = build()
+    assert call(agent, one_turn) == []
+    turn = agent.turns[0]
+    order = [turn.t_speech_end, turn.t_vad_stop, turn.t_stt_final, turn.t_llm_first_token, turn.t_first_sentence, turn.t_tts_first_audio]
+    assert order == sorted(order) and turn.t_eot_decision <= turn.t_playback_start and turn.said == "One. Two."
+    assert turn.t_eot_decision - turn.t_speech_end == pytest.approx(0.3, abs=0.06)
+
+
+def test_streaming_beats_one_after_the_other():
+    slow = dict(brain=lambda: FakeBrain(("One.", "Two.", "Three."), 0.2), voice=lambda: FakeVoice(0.2))
+    times = {}
+    for streaming in (True, False):
+        agent = build(Settings(streaming=streaming, early="none"), brain=slow["brain"](), voice=slow["voice"]())
+        call(agent, one_turn)
+        times[streaming] = agent.turns[0].answer_ms
+    assert times[True] < times[False] - 300
+
+
+def test_early_start_hides_the_work_inside_the_wait():
+    times = {}
+    for early in ("none", "all"):
+        agent = build(Settings(early=early))
+        call(agent, one_turn)
+        times[early] = agent.turns[0].answer_ms
+    assert times["all"] < times["none"] - 80
+
+
+def test_a_pause_is_not_the_end():
+    """The caller stops for 200 ms and goes on. Early work is dropped, the step is undone, and all the words are kept."""
+    agent = build()
+
+    async def script(agent):
+        agent.line.say(tone(0.6))
+        await asyncio.sleep(0.8)
+        await one_turn(agent)
+    call(agent, script)
+    assert len(agent.turns) == 1 and agent.turns[0].wasted_starts == 1
+    assert agent.dialogue.steps - agent.dialogue.undone == 1 and agent.stt.lengths[-1] > 1.3
+
+
+def test_barge_in_goes_quiet_and_drops_old_sound():
+    voice = FakeVoice(0.02, seconds=3.0)
+    agent = build(voice=voice)
+
+    async def script(agent):
+        agent.line.say(tone(0.6))
+        while agent.state is not State.SPEAKING:
+            await asyncio.sleep(0.01)
+        await asyncio.sleep(0.4)
+        agent.began, _ = agent.line.say(tone(0.5))
+        while len(agent.turns) < 1:
+            await asyncio.sleep(0.01)
+        agent.waiting_after = len(agent.line.waiting)
+        await asyncio.sleep(0.1)
+    assert call(agent, script) == []
+    assert agent.turns[0].interrupted and agent.waiting_after == 0 and agent.brain.closed >= 1
+    assert (agent.barge_ins[0]["last_sound"] - agent.began) * 1000 < 300
+    assert agent.dialogue.undone == 1                       # they heard too little of it
+
+
+def test_an_error_in_a_stage_ends_the_call_cleanly():
+    class Broken(FakeVoice):
+        async def speak(self, text):
+            raise RuntimeError("no voice")
+
+    async def main():
+        agent = build(voice=Broken())
+
+        async def script():
+            await asyncio.sleep(0.5)
+            agent.line.say(tone(0.6))
+        with pytest.raises(ExceptionGroup):
+            async with asyncio.timeout(5):
+                await asyncio.gather(agent.run(), script())
+        return [t for t in asyncio.all_tasks() if t is not asyncio.current_task()]
+    assert asyncio.run(main()) == []
+
+
+def test_a_refused_piece_is_replaced_and_never_spoken():
+    agent = build(brain=FakeBrain(("That is 5.", "More.")), dialogue=FakeDialogue(refuse=("That is 5.",)))
+    call(agent, one_turn)
+    assert agent.voice.spoken == ["A fixed sentence of a normal length."] and agent.turns[0].used_fixed
+
+
+def test_heartbeat_sees_a_blocking_call():
+    calm, frozen = build(), build(Settings(blocking_stt=True), stt=FakeStt(0.3))
+    call(calm, one_turn)
+    call(frozen, one_turn)
+    assert max(frozen.heartbeat.stalls) > 250 and calm.heartbeat.worst_ms < 100
+
+
+def test_filler_is_logged_apart_from_the_answer():
+    agent = build(stt=FakeStt(0.6), filler=tone(0.2))
+    call(agent, one_turn)
+    turn = agent.turns[0]
+    assert 0 < turn.t_filler_start < turn.t_playback_start
+
+
+def test_queue_is_bounded():
+    async def main():
+        playback = Playback(ahead_frames=5)
+        task = asyncio.create_task(playback.play(tone(1.0)))
+        await asyncio.sleep(0.05)
+        depth, waiting = playback.deepest, not task.done()
+        task.cancel()
+        return depth, waiting
+    assert asyncio.run(main()) == (5, True)
+
+
+def test_log_matches_the_stereo_recording():
+    agent = build()
+    call(agent, one_turn)
+    sides = agent.line.stereo() / 32768
+    caller_end = last_sound(np.where(np.abs(sides[:, 0]) > 0.02, sides[:, 0], 0)) / SAMPLE_RATE_HZ
+    answer = first_sound(sides[:, 1]) / SAMPLE_RATE_HZ
+    assert (answer - caller_end) * 1000 == pytest.approx(agent.turns[0].answer_ms, abs=20)
+
+
+def test_frames_arrive_in_real_time():
+    line = SimLine()
+
+    async def main():
+        async def listen():
+            return [frame async for frame in line.frames()]
+        async def stop():
+            await asyncio.sleep(1.0)
+            line.hang_up()
+        start = time.monotonic()
+        frames, _, _ = await asyncio.gather(listen(), stop(), line.run())
+        return len(frames), time.monotonic() - start
+    count, seconds = asyncio.run(main())
+    assert count * 0.02 == pytest.approx(seconds, abs=0.1)
+
+
+def test_agent_is_small_and_generic():
+    source = (PACKAGE_DIR / "agent.py").read_text()
+    names = {alias.name if isinstance(node, ast.Import) else node.module for node in ast.walk(ast.parse(source))
+             if isinstance(node, (ast.Import, ast.ImportFrom)) for alias in node.names}
+    assert len(source.splitlines()) < 600
+    assert not names & {"p16_agent.lockout", "p16_agent.brain", "p16_agent.voice", "p16_agent.stt", "llama_cpp", "onnxruntime", "faster_whisper"}
+
+
+def test_only_one_place_opens_a_sound_device():
+    users = [p.name for p in PACKAGE_DIR.glob("*.py") if "import sounddevice" in p.read_text()]
+    assert users == ["line.py"]

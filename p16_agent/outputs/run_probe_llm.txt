@@ -1,0 +1,16 @@
+$ ./vl -m p16_agent probe --stage llm --threads 2 4 6 --repeats 3
+== llm, each alone, on 8 logical CPUs that share physical cores with other work ==
+cores0-7 busy 41%, load 9.4
+qwen q4 2 threads  first token  median    244 ms   worst    355 ms
+qwen q4 2 threads  first piece  median    777 ms   worst   1105 ms
+qwen q4 2 threads  whole reply  median   1456 ms   worst   2375 ms
+qwen q4 4 threads  first token  median    155 ms   worst    254 ms
+qwen q4 4 threads  first piece  median    543 ms   worst    861 ms
+qwen q4 4 threads  whole reply  median   1042 ms   worst   1768 ms
+qwen q4 6 threads  first token  median    120 ms   worst    668 ms
+qwen q4 6 threads  first piece  median   1016 ms   worst   1456 ms
+qwen q4 6 threads  whole reply  median   1560 ms   worst   3229 ms
+    What address are you at?
+    Is it your car, | your home, or a business?
+    That will be 85 dollars, | and the locksmith will call you back within 20 minutes.
+cores0-7 busy 42%, load 8.8
