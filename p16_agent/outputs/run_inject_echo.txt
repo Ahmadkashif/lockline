@@ -1,0 +1,75 @@
+$ ./vl -m p16_agent call --id d06  --inject echo
+call d06, simulated caller, invented prices, on 8 logical CPUs that share physical cores with other work, fault: echo
+   0.1 s  [interrupted: the agent goes quiet]
+   0.2 s  [interrupted: the agent goes quiet]
+   0.2 s  heard  Locksmith call.
+          said   What is your address?  [cut off]
+          answer after 10923 ms
+   0.4 s  [interrupted: the agent goes quiet]
+   0.4 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 9430 ms
+   0.5 s  [interrupted: the agent goes quiet]
+   0.5 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 11942 ms
+   0.7 s  [interrupted: the agent goes quiet]
+   0.7 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 8837 ms
+   0.8 s  [interrupted: the agent goes quiet]
+   0.8 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 7979 ms
+   1.0 s  [interrupted: the agent goes quiet]
+   1.0 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 9480 ms
+   1.1 s  [interrupted: the agent goes quiet]
+   1.1 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 6869 ms
+   1.3 s  [interrupted: the agent goes quiet]
+   1.3 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 4161 ms
+   1.4 s  [interrupted: the agent goes quiet]
+   1.4 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 5461 ms
+   1.6 s  [interrupted: the agent goes quiet]
+   1.6 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 5661 ms
+   1.7 s  [interrupted: the agent goes quiet]
+   1.7 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 7209 ms
+   1.9 s  [interrupted: the agent goes quiet]
+   1.9 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 5691 ms
+   2.0 s  [interrupted: the agent goes quiet]
+   2.0 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 3145 ms
+   2.2 s  [interrupted: the agent goes quiet]
+   2.2 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 3694 ms
+   2.3 s  [interrupted: the agent goes quiet]
+   2.3 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 4749 ms
+   2.5 s  [interrupted: the agent goes quiet]
+   2.5 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 6301 ms
+   2.6 s  [interrupted: the agent goes quiet]
+   2.6 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 5349 ms
+   2.7 s  [interrupted: the agent goes quiet]
+   2.7 s  heard  What?
+          said   What is your address?  [cut off]
+          answer after 6079 ms

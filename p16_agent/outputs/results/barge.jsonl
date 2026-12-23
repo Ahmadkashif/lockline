@@ -1,0 +1,42 @@
+{"trial": 0, "kind": "interrupt", "after_s": 1.55, "stopped": true, "stop_ms": 121.8, "noticed_ms": 100.0, "dropped_ms": 600, "heard_share": 0.337}
+{"trial": 1, "kind": "interrupt", "after_s": 2.31, "stopped": true, "stop_ms": 101.5, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.496}
+{"trial": 2, "kind": "interrupt", "after_s": 0.55, "stopped": true, "stop_ms": 101.0, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.129}
+{"trial": 3, "kind": "interrupt", "after_s": 0.56, "stopped": true, "stop_ms": 120.9, "noticed_ms": 100.0, "dropped_ms": 800, "heard_share": 0.136}
+{"trial": 4, "kind": "interrupt", "after_s": 1.92, "stopped": true, "stop_ms": -38.7, "noticed_ms": 60.0, "dropped_ms": 800, "heard_share": 0.407}
+{"trial": 5, "kind": "interrupt", "after_s": 1.95, "stopped": true, "stop_ms": -338.8, "noticed_ms": 100.0, "dropped_ms": 800, "heard_share": 0.429}
+{"trial": 6, "kind": "interrupt", "after_s": 2.49, "stopped": true, "stop_ms": 81.2, "noticed_ms": 60.0, "dropped_ms": 800, "heard_share": 0.529}
+{"trial": 7, "kind": "interrupt", "after_s": 2.25, "stopped": true, "stop_ms": 100.9, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.477}
+{"trial": 8, "kind": "interrupt", "after_s": 0.34, "stopped": true, "stop_ms": 81.5, "noticed_ms": 60.0, "dropped_ms": 800, "heard_share": 0.082}
+{"trial": 9, "kind": "interrupt", "after_s": 1.99, "stopped": true, "stop_ms": 141.1, "noticed_ms": 120.0, "dropped_ms": 800, "heard_share": 0.442}
+{"trial": 10, "kind": "interrupt", "after_s": 2.11, "stopped": true, "stop_ms": -276.1, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.453}
+{"trial": 11, "kind": "interrupt", "after_s": 0.82, "stopped": true, "stop_ms": 100.8, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.185}
+{"trial": 12, "kind": "interrupt", "after_s": 1.94, "stopped": true, "stop_ms": -58.2, "noticed_ms": 120.0, "dropped_ms": 240, "heard_share": 0.424}
+{"trial": 13, "kind": "interrupt", "after_s": 0.7, "stopped": true, "stop_ms": 102.0, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.163}
+{"trial": 14, "kind": "interrupt", "after_s": 0.95, "stopped": true, "stop_ms": 106.6, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.21}
+{"trial": 15, "kind": "interrupt", "after_s": 1.56, "stopped": true, "stop_ms": 104.3, "noticed_ms": 80.0, "dropped_ms": 660, "heard_share": 0.337}
+{"trial": 16, "kind": "interrupt", "after_s": 0.64, "stopped": true, "stop_ms": 122.0, "noticed_ms": 100.0, "dropped_ms": 800, "heard_share": 0.152}
+{"trial": 17, "kind": "interrupt", "after_s": 0.39, "stopped": true, "stop_ms": 41.1, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.096}
+{"trial": 18, "kind": "interrupt", "after_s": 0.99, "stopped": true, "stop_ms": 142.1, "noticed_ms": 120.0, "dropped_ms": 620, "heard_share": 0.229}
+{"trial": 19, "kind": "interrupt", "after_s": 1.81, "stopped": true, "stop_ms": 22.5, "noticed_ms": 120.0, "dropped_ms": 300, "heard_share": 0.399}
+{"trial": 20, "kind": "interrupt", "after_s": 1.15, "stopped": true, "stop_ms": 81.0, "noticed_ms": 60.0, "dropped_ms": 800, "heard_share": 0.251}
+{"trial": 21, "kind": "interrupt", "after_s": 0.45, "stopped": true, "stop_ms": 154.3, "noticed_ms": 100.0, "dropped_ms": 780, "heard_share": 0.121}
+{"trial": 22, "kind": "interrupt", "after_s": 1.68, "stopped": true, "stop_ms": -78.0, "noticed_ms": 120.0, "dropped_ms": 200, "heard_share": 0.375}
+{"trial": 23, "kind": "interrupt", "after_s": 2.36, "stopped": true, "stop_ms": -637.0, "noticed_ms": 80.0, "dropped_ms": 0, "heard_share": 0.436}
+{"trial": 24, "kind": "interrupt", "after_s": 1.19, "stopped": true, "stop_ms": 102.3, "noticed_ms": 80.0, "dropped_ms": 800, "heard_share": 0.259}
+{"trial": 25, "kind": "interrupt", "after_s": 1.55, "stopped": true, "stop_ms": 84.4, "noticed_ms": 120.0, "dropped_ms": 360, "heard_share": 0.35}
+{"trial": 26, "kind": "interrupt", "after_s": 1.83, "stopped": true, "stop_ms": 24.4, "noticed_ms": 100.0, "dropped_ms": 320, "heard_share": 0.395}
+{"trial": 27, "kind": "interrupt", "after_s": 2.12, "stopped": true, "stop_ms": -275.2, "noticed_ms": 80.0, "dropped_ms": 40, "heard_share": 0.453}
+{"trial": 28, "kind": "interrupt", "after_s": 1.93, "stopped": true, "stop_ms": -30.2, "noticed_ms": 120.0, "dropped_ms": 260, "heard_share": 0.42}
+{"trial": 29, "kind": "interrupt", "after_s": 1.84, "stopped": true, "stop_ms": -218.8, "noticed_ms": 100.0, "dropped_ms": 100, "heard_share": 0.404}
+{"trial": 30, "kind": "mm-hmm", "after_s": 1.1, "stopped": true}
+{"trial": 31, "kind": "okay", "after_s": 1.18, "stopped": true}
+{"trial": 32, "kind": "cough", "after_s": 1.14, "stopped": false}
+{"trial": 33, "kind": "mm-hmm", "after_s": 0.94, "stopped": true}
+{"trial": 34, "kind": "okay", "after_s": 2.42, "stopped": true}
+{"trial": 35, "kind": "cough", "after_s": 1.83, "stopped": false}
+{"trial": 36, "kind": "mm-hmm", "after_s": 0.71, "stopped": true}
+{"trial": 37, "kind": "okay", "after_s": 1.93, "stopped": true}
+{"trial": 38, "kind": "cough", "after_s": 1.06, "stopped": false}
+{"trial": 39, "kind": "mm-hmm", "after_s": 1.9, "stopped": true}
+{"trial": 40, "kind": "okay", "after_s": 2.45, "stopped": true}
+{"trial": 41, "kind": "cough", "after_s": 1.01, "stopped": false}

@@ -1,0 +1,20 @@
+$ ./vl -m p16_agent probe --stage stt --threads 2 4 6 --repeats 2
+== stt, each alone, on 8 logical CPUs that share physical cores with other work ==
+cores0-7 busy 39%, load 8.4
+whisper tiny.en 2 threads  median    536 ms   worst    560 ms
+whisper tiny.en 4 threads  median    484 ms   worst    513 ms
+whisper tiny.en 6 threads  median    472 ms   worst    568 ms
+    said "I'm locked out of my car. It's a Honda."  heard "I'm locked out of my car. It's a Honda."
+    said "I'm at 214 Tamarind Street."  heard "I'm at 214 Tamarin Street."
+    said "It's my front door, a deadbolt."  heard "It's my front door, a deadbolt."
+    said "It's a smart lock on the back door of my shop."  heard "It's a smart lock on the back door of my shop."
+    said 'The address is 87 Lantern Court, unit 3.'  heard 'The address is 87 lantern court, unit 3.'
+whisper base.en 2 threads  median   1016 ms   worst   1158 ms
+whisper base.en 4 threads  median   1018 ms   worst   1234 ms
+whisper base.en 6 threads  median   1142 ms   worst   1186 ms
+    said "I'm locked out of my car. It's a Honda."  heard "I'm locked out of my car, it's a Honda."
+    said "I'm at 214 Tamarind Street."  heard "I'm at 214 Tamarind Street."
+    said "It's my front door, a deadbolt."  heard "It's my front door, a deadbolt."
+    said "It's a smart lock on the back door of my shop."  heard "It's a smart lock on the back door of my shop."
+    said 'The address is 87 Lantern Court, unit 3.'  heard 'The address is 87 Lantern Court Unit 3.'
+cores0-7 busy 42%, load 9.7

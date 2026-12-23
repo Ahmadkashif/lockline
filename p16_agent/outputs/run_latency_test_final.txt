@@ -1,0 +1,102 @@
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 20 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 48%, load 12.5
+t01  quote right  worst stall 115 ms  answers in ms: 4157 5125 5739 6606
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 19 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 84%, load 14.7
+t02  quote right  worst stall 81 ms  answers in ms: 3318 3556 4249 5428 5815
+t03  quote right  worst stall 61 ms  answers in ms: 3255 5068 5352 7400
+t04  quote right  worst stall 91 ms  answers in ms: 2842 5021 5180 6987
+after: cores0-7 busy 70%, load 11.4
+
+== test_final: last word to first audible answer, 17 turns in 4 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   5125 ms  (95% interval 4249 to 5239)
+p95   7069 ms  (95% interval 5932 to 7400)
+quotes right 4 of 4 (95% interval 51% to 100%), addresses right 4 of 4
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 115 ms, 9 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 16 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 83%, load 12.9
+t05  quote right  worst stall 72 ms  answers in ms: 4041 4905 6190 8135
+t06  quote right  worst stall 30 ms  answers in ms: 4245 4065 4961 5760
+t07  quote right  worst stall 40 ms  answers in ms: 2373 3516 7486
+after: cores0-7 busy 43%, load 12.1
+
+== test_final: last word to first audible answer, 28 turns in 7 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   5045 ms  (95% interval 4249 to 5125)
+p95   7456 ms  (95% interval 6606 to 8135)
+quotes right 7 of 7 (95% interval 65% to 100%), addresses right 7 of 7
+fixed sentence used in 1 turns, early work thrown away 1 times, turns without an answer 0
+event loop: worst delay 115 ms, 11 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 13 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 44%, load 11.6
+t08  quote right  worst stall 24 ms  answers in ms: 2142 3627 4156
+t09  quote right  worst stall 42 ms  answers in ms: 2553 2576 3061 3642 3620
+t10  quote right  worst stall 22 ms  answers in ms: 1810 1910 2651 3423 3507
+t11  quote right  worst stall 28 ms  answers in ms: 1871 2740 3908 4972
+after: cores0-7 busy 42%, load 7.7
+
+== test_final: last word to first audible answer, 45 turns in 11 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4065 ms  (95% interval 3507 to 5021)
+p95   7317 ms  (95% interval 5801 to 8071)
+quotes right 11 of 11 (95% interval 74% to 100%), addresses right 10 of 11
+fixed sentence used in 2 turns, early work thrown away 2 times, turns without an answer 0
+event loop: worst delay 115 ms, 11 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 9 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 40%, load 7.5
+t12  quote right  worst stall 20 ms  answers in ms: 2114 3211 3812 3679
+t13  quote right  worst stall 38 ms  answers in ms: 3088 3282 3623 4706
+t14  quote right  worst stall 81 ms  answers in ms: 6230 4607 6454 8015
+t15  quote right  worst stall 100 ms  answers in ms: 4112 5782 6638 5401
+after: cores0-7 busy 56%, load 15.3
+
+== test_final: last word to first audible answer, 61 turns in 15 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4112 ms  (95% interval 3556 to 5021)
+p95   7400 ms  (95% interval 6397 to 8016)
+quotes right 15 of 15 (95% interval 80% to 100%), addresses right 13 of 15
+fixed sentence used in 2 turns, early work thrown away 2 times, turns without an answer 0
+event loop: worst delay 115 ms, 19 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 5 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 56%, load 14.5
+t16  quote right  worst stall 47 ms  answers in ms: 3274 4205 5365 5287
+t17  quote right  worst stall 13 ms  answers in ms: 2418 3911 4832 5115
+t18  quote right  worst stall 28 ms  answers in ms: 2420 3439 3219 4650 5719
+t19  quote right  worst stall 25 ms  answers in ms: 2482 4005 5608
+after: cores0-7 busy 70%, load 9.8
+
+== test_final: last word to first audible answer, 77 turns in 19 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4112 ms  (95% interval 3622 to 4905)
+p95   7069 ms  (95% interval 5815 to 8015)
+quotes right 19 of 19 (95% interval 83% to 100%), addresses right 16 of 19
+fixed sentence used in 4 turns, early work thrown away 3 times, turns without an answer 0
+event loop: worst delay 115 ms, 19 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_final --split test --config tuned
+test_final: 1 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 67%, load 11.5
+t20  quote right  worst stall 22 ms  answers in ms: 3766 4725 5376 7158
+after: cores0-7 busy 84%, load 12.8
+
+== test_final: last word to first audible answer, 81 turns in 20 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4156 ms  (95% interval 3625 to 4905)
+p95   7158 ms  (95% interval 6170 to 8015)
+quotes right 20 of 20 (95% interval 84% to 100%), addresses right 17 of 20
+fixed sentence used in 4 turns, early work thrown away 3 times, turns without an answer 0
+event loop: worst delay 115 ms, 19 over 50 ms. Lost frames 0, tasks left over 0
+all calls done

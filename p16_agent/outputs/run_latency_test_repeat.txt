@@ -1,0 +1,85 @@
+$ ./vl -m p16_agent latency --name test_repeat --split test --config tuned
+test_repeat: 20 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 12%, load 9.0
+t01  quote right  worst stall 5 ms  answers in ms: 1277 1626 2076 2607
+t02  quote right  worst stall 30 ms  answers in ms: 1499 1537 1588 2947 2596
+t03  quote right  worst stall 15 ms  answers in ms: 1274 2227 1791 3520
+t04  quote right  worst stall 12 ms  answers in ms: 1342 1861 2700 2687
+after: cores0-7 busy 23%, load 4.5
+
+== test_repeat: last word to first audible answer, 17 turns in 4 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   1861 ms  (95% interval 1588 to 2044)
+p95   3062 ms  (95% interval 2690 to 3520)
+quotes right 4 of 4 (95% interval 51% to 100%), addresses right 4 of 4
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 30 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_repeat --split test --config tuned
+test_repeat: 16 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 16%, load 4.4
+t05  quote right  worst stall 18 ms  answers in ms: 1501 1844 2730 3375
+t06  quote right  worst stall 9 ms  answers in ms: 1903 1965 2100 2559
+t07  quote right  worst stall 12 ms  answers in ms: 1473 1897 2927
+t08  quote right  worst stall 31 ms  answers in ms: 1343 1827 2255
+t09  quote right  worst stall 13 ms  answers in ms: 1494 1356 1601 2782 2099
+after: cores0-7 busy 27%, load 4.2
+
+== test_repeat: last word to first audible answer, 36 turns in 9 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   1900 ms  (95% interval 1809 to 1965)
+p95   3054 ms  (95% interval 2761 to 3520)
+quotes right 9 of 9 (95% interval 70% to 100%), addresses right 9 of 9
+fixed sentence used in 2 turns, early work thrown away 2 times, turns without an answer 0
+event loop: worst delay 31 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_repeat --split test --config tuned
+test_repeat: 11 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 12%, load 4.2
+t10  quote right  worst stall 10 ms  answers in ms: 1888 1351 1591 2202 2627
+t11  quote right  worst stall 19 ms  answers in ms: 1250 2139 3068 3130
+t12  quote right  worst stall 19 ms  answers in ms: 1654 2411 1932 3219
+t13  quote right  worst stall 6 ms  answers in ms: 2388 1621 2563 2726
+after: cores0-7 busy 16%, load 4.0
+
+== test_repeat: last word to first audible answer, 53 turns in 13 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   1965 ms  (95% interval 1861 to 2171)
+p95   3165 ms  (95% interval 2818 to 3440)
+quotes right 13 of 13 (95% interval 77% to 100%), addresses right 12 of 13
+fixed sentence used in 2 turns, early work thrown away 2 times, turns without an answer 0
+event loop: worst delay 31 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_repeat --split test --config tuned
+test_repeat: 7 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 12%, load 4.0
+t14  quote right  worst stall 7 ms  answers in ms: 1350 1747 2612 2397
+t15  quote right  worst stall 11 ms  answers in ms: 1350 1582 1938 2379
+t16  quote right  worst stall 7 ms  answers in ms: 1553 1844 1924 2966
+t17  quote right  worst stall 7 ms  answers in ms: 1338 1972 2092 2255
+t18  quote right  worst stall 15 ms  answers in ms: 1339 1798 2348 2940
+after: cores0-7 busy 14%, load 3.4
+
+== test_repeat: last word to first audible answer, 73 turns in 18 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   1938 ms  (95% interval 1888 to 2099)
+p95   3093 ms  (95% interval 2847 to 3375)
+quotes right 18 of 18 (95% interval 82% to 100%), addresses right 16 of 18
+fixed sentence used in 3 turns, early work thrown away 2 times, turns without an answer 0
+event loop: worst delay 31 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name test_repeat --split test --config tuned
+test_repeat: 2 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 16%, load 12.0
+t19  quote right  worst stall 7 ms  answers in ms: 1502 1944 3766
+t20  quote right  worst stall 24 ms  answers in ms: 2024 1805 2435 3156
+after: cores0-7 busy 13%, load 6.1
+
+== test_repeat: last word to first audible answer, 80 turns in 20 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   1955 ms  (95% interval 1897 to 2092)
+p95   3159 ms  (95% interval 2940 to 3520)
+quotes right 20 of 20 (95% interval 84% to 100%), addresses right 18 of 20
+fixed sentence used in 4 turns, early work thrown away 3 times, turns without an answer 0
+event loop: worst delay 31 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+all calls done

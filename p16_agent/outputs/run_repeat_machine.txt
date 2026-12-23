@@ -1,0 +1,50 @@
+machine state for the repeat run. Other builds were asked to pause
+10:23:47  cores0-7 busy 16%, load 12.32, memory free 9088 MB, swap used 8186 of 8191 MB
+10:24:15  no p11, p13 or p14 python was running for 30 s
+10:24:15  cores0-7 busy 14%, load 9.03, memory free 9667 MB, swap used 8180 of 8191 MB
+10:24:47  cores0-7 busy 11%, load 6.56, memory free 9285 MB, swap used 8177 of 8191 MB
+10:25:19  cores0-7 busy 25%, load 4.94, memory free 9030 MB, swap used 8175 of 8191 MB
+10:25:51  cores0-7 busy 13%, load 4.47, memory free 9084 MB, swap used 8175 of 8191 MB
+10:26:23  cores0-7 busy 31%, load 4.43, memory free 8864 MB, swap used 8175 of 8191 MB
+10:26:55  cores0-7 busy 69%, load 4.40, memory free 8532 MB, swap used 8157 of 8191 MB
+10:27:27  cores0-7 busy 38%, load 4.66, memory free 9043 MB, swap used 8155 of 8191 MB
+10:27:59  cores0-7 busy 57%, load 5.63, memory free 8540 MB, swap used 8151 of 8191 MB
+10:28:31  cores0-7 busy 15%, load 5.98, memory free 9254 MB, swap used 8149 of 8191 MB
+10:29:03  cores0-7 busy 32%, load 5.20, memory free 8871 MB, swap used 8148 of 8191 MB
+10:29:35  cores0-7 busy 85%, load 5.00, memory free 8910 MB, swap used 8147 of 8191 MB
+10:30:07  cores0-7 busy 47%, load 3.98, memory free 8944 MB, swap used 8146 of 8191 MB
+10:30:39  cores0-7 busy 41%, load 3.97, memory free 9089 MB, swap used 8145 of 8191 MB
+10:31:11  cores0-7 busy 56%, load 4.91, memory free 8885 MB, swap used 8137 of 8191 MB
+10:31:43  cores0-7 busy 16%, load 5.10, memory free 8748 MB, swap used 8137 of 8191 MB
+10:32:16  cores0-7 busy 19%, load 5.09, memory free 8395 MB, swap used 8137 of 8191 MB
+10:32:48  cores0-7 busy 13%, load 3.86, memory free 8810 MB, swap used 8136 of 8191 MB
+10:33:20  cores0-7 busy 26%, load 4.12, memory free 8755 MB, swap used 8135 of 8191 MB
+10:33:52  cores0-7 busy 16%, load 3.18, memory free 8732 MB, swap used 8134 of 8191 MB
+10:34:24  cores0-7 busy 41%, load 4.12, memory free 8760 MB, swap used 8130 of 8191 MB
+10:34:56  cores0-7 busy 45%, load 4.49, memory free 8810 MB, swap used 8130 of 8191 MB
+10:35:28  cores0-7 busy 13%, load 3.77, memory free 8682 MB, swap used 8129 of 8191 MB
+10:36:00  cores0-7 busy 11%, load 3.73, memory free 8714 MB, swap used 8123 of 8191 MB
+10:36:32  cores0-7 busy 12%, load 3.17, memory free 8626 MB, swap used 8122 of 8191 MB
+10:37:04  cores0-7 busy 14%, load 3.23, memory free 9007 MB, swap used 8122 of 8191 MB
+10:37:36  cores0-7 busy 58%, load 3.46, memory free 9020 MB, swap used 8122 of 8191 MB
+10:38:08  cores0-7 busy 51%, load 3.84, memory free 8868 MB, swap used 8120 of 8191 MB
+10:38:40  cores0-7 busy 21%, load 4.42, memory free 8937 MB, swap used 8120 of 8191 MB
+10:39:12  cores0-7 busy 22%, load 4.07, memory free 8301 MB, swap used 8103 of 8191 MB
+10:39:44  cores0-7 busy 10%, load 4.00, memory free 8813 MB, swap used 8069 of 8191 MB
+10:40:17  cores0-7 busy 13%, load 4.37, memory free 8722 MB, swap used 8069 of 8191 MB
+10:40:49  cores0-7 busy 12%, load 6.99, memory free 8657 MB, swap used 8065 of 8191 MB
+10:41:21  cores0-7 busy 10%, load 6.12, memory free 8736 MB, swap used 8065 of 8191 MB
+10:41:53  cores0-7 busy 65%, load 6.83, memory free 8330 MB, swap used 8064 of 8191 MB
+10:42:25  cores0-7 busy 24%, load 5.95, memory free 8548 MB, swap used 8062 of 8191 MB
+10:42:57  cores0-7 busy 36%, load 5.39, memory free 9206 MB, swap used 8062 of 8191 MB
+10:43:29  cores0-7 busy 35%, load 6.59, memory free 8833 MB, swap used 8062 of 8191 MB
+10:44:01  cores0-7 busy 32%, load 6.36, memory free 9092 MB, swap used 8062 of 8191 MB
+10:44:33  cores0-7 busy 63%, load 5.85, memory free 9146 MB, swap used 8061 of 8191 MB
+10:45:05  cores0-7 busy 28%, load 4.84, memory free 9164 MB, swap used 8061 of 8191 MB
+10:45:37  cores0-7 busy 51%, load 5.61, memory free 8965 MB, swap used 8061 of 8191 MB
+10:45:45  cores0-7 busy 7%, load 5.28, memory free 9855 MB, swap used 8061 of 8191 MB
+second window, for the last two calls (t19, t20)
+10:48:34  no p11, p13 or p14 python was running for 30 s
+10:48:34  cores0-7 busy 19%, load 12.04, memory free 5376 MB, swap used 8191 of 8191 MB
+10:49:06  cores0-7 busy 62%, load 9.19, memory free 4639 MB, swap used 8191 of 8191 MB
+10:49:39  cores0-7 busy 12%, load 6.86, memory free 4604 MB, swap used 8187 of 8191 MB

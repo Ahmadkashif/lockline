@@ -1,0 +1,19 @@
+$ ./vl -m p16_agent call --id d06  --inject empty-stt
+call d06, simulated caller, invented prices, on 8 logical CPUs that share physical cores with other work, fault: empty-stt
+   4.9 s  heard  (nothing)
+          said   I didn't hear that, could you repeat it?
+          answer after 2718 ms
+   9.5 s  heard  My son is locked in the car, please hurry.
+          said   Please hang up and call 911 right now. What is your address?
+          answer after 5538 ms
+  13.2 s  heard  We're at 905 Oldfield Avenue.
+          said   Is it a standard key, a chip key, or a keyless fob?
+          answer after 4268 ms
+  18.1 s  heard  It's a regular key.
+          said   That will be 75 dollars, and the locksmith will call you back within 10 minutes.
+          answer after 5219 ms
+  22.6 s  heard  Okay, that works. Thank you.
+          said   Thanks, we have you at 905 Oldfield Avenue. Goodbye.
+          answer after 6579 ms
+ticket: 905 Oldfield Avenue, car, standard key
+event loop: worst delay 36 ms, 0 over 50 ms; deepest speaker queue 400 ms; tasks left over 0

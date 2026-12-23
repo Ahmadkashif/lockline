@@ -1,0 +1,72 @@
+$ ./vl -m p16_agent barge --name barge_repeat
+{'trial': 0, 'kind': 'interrupt', 'after_s': 1.55, 'stopped': True, 'over_sound': True, 'stop_ms': 81.6, 'noticed_ms': 60.0, 'dropped_ms': 600, 'heard_share': 0.337}
+{'trial': 1, 'kind': 'interrupt', 'after_s': 2.31, 'stopped': True, 'over_sound': True, 'stop_ms': 81.0, 'noticed_ms': 60.0, 'dropped_ms': 800, 'heard_share': 0.5}
+{'trial': 2, 'kind': 'interrupt', 'after_s': 0.55, 'stopped': True, 'over_sound': True, 'stop_ms': 101.2, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.138}
+{'trial': 3, 'kind': 'interrupt', 'after_s': 0.56, 'stopped': True, 'over_sound': True, 'stop_ms': 121.0, 'noticed_ms': 100.0, 'dropped_ms': 800, 'heard_share': 0.14}
+{'trial': 4, 'kind': 'interrupt', 'after_s': 1.92, 'stopped': True, 'over_sound': True, 'stop_ms': 101.1, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.498}
+{'trial': 5, 'kind': 'interrupt', 'after_s': 1.95, 'stopped': True, 'over_sound': True, 'stop_ms': 101.0, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.45}
+{'trial': 6, 'kind': 'interrupt', 'after_s': 2.49, 'stopped': True, 'over_sound': True, 'stop_ms': 120.9, 'noticed_ms': 100.0, 'dropped_ms': 800, 'heard_share': 0.546}
+{'trial': 7, 'kind': 'interrupt', 'after_s': 2.25, 'stopped': True, 'over_sound': True, 'stop_ms': 120.6, 'noticed_ms': 100.0, 'dropped_ms': 800, 'heard_share': 0.49}
+{'trial': 8, 'kind': 'interrupt', 'after_s': 0.34, 'stopped': True, 'over_sound': True, 'stop_ms': 80.7, 'noticed_ms': 60.0, 'dropped_ms': 800, 'heard_share': 0.091}
+{'trial': 9, 'kind': 'interrupt', 'after_s': 1.99, 'stopped': True, 'over_sound': True, 'stop_ms': 121.3, 'noticed_ms': 100.0, 'dropped_ms': 800, 'heard_share': 0.454}
+{'trial': 10, 'kind': 'interrupt', 'after_s': 2.11, 'stopped': True, 'over_sound': True, 'stop_ms': 80.9, 'noticed_ms': 60.0, 'dropped_ms': 800, 'heard_share': 0.481}
+{'trial': 11, 'kind': 'interrupt', 'after_s': 0.82, 'stopped': True, 'over_sound': True, 'stop_ms': 102.1, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.193}
+{'trial': 12, 'kind': 'interrupt', 'after_s': 1.94, 'stopped': True, 'over_sound': True, 'stop_ms': 101.4, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.498}
+{'trial': 13, 'kind': 'interrupt', 'after_s': 0.7, 'stopped': True, 'over_sound': True, 'stop_ms': 102.8, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.171}
+
+== barge-in: caller's first sound to the agent's last, 14 trials, on 8 logical CPUs that share physical cores with other work ==
+0 trials left out: the agent was in a pause or had just finished when the caller began, so there was no sound to stop
+quiet within 300 ms in 14 of the other 14 (95% interval 78% to 100%), median 101 ms, worst 121 ms, never stopped 0
+typical share of the wait: noticing it took a median of 80 ms
+$ ./vl -m p16_agent barge --name barge_repeat
+{'trial': 14, 'kind': 'interrupt', 'after_s': 0.95, 'stopped': True, 'over_sound': True, 'stop_ms': 101.7, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.218}
+{'trial': 15, 'kind': 'interrupt', 'after_s': 1.56, 'stopped': True, 'over_sound': True, 'stop_ms': 100.5, 'noticed_ms': 80.0, 'dropped_ms': 620, 'heard_share': 0.346}
+{'trial': 16, 'kind': 'interrupt', 'after_s': 0.64, 'stopped': True, 'over_sound': True, 'stop_ms': 101.9, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.156}
+{'trial': 17, 'kind': 'interrupt', 'after_s': 0.39, 'stopped': True, 'over_sound': True, 'stop_ms': 101.6, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.104}
+{'trial': 18, 'kind': 'interrupt', 'after_s': 0.99, 'stopped': True, 'over_sound': True, 'stop_ms': 123.8, 'noticed_ms': 100.0, 'dropped_ms': 600, 'heard_share': 0.233}
+{'trial': 19, 'kind': 'interrupt', 'after_s': 1.81, 'stopped': True, 'over_sound': True, 'stop_ms': 121.0, 'noticed_ms': 100.0, 'dropped_ms': 800, 'heard_share': 0.49}
+{'trial': 20, 'kind': 'interrupt', 'after_s': 1.15, 'stopped': True, 'over_sound': True, 'stop_ms': 82.0, 'noticed_ms': 60.0, 'dropped_ms': 800, 'heard_share': 0.255}
+{'trial': 21, 'kind': 'interrupt', 'after_s': 0.45, 'stopped': True, 'over_sound': True, 'stop_ms': 101.5, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.117}
+{'trial': 22, 'kind': 'interrupt', 'after_s': 1.68, 'stopped': True, 'over_sound': True, 'stop_ms': 101.2, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.442}
+{'trial': 23, 'kind': 'interrupt', 'after_s': 2.36, 'stopped': True, 'over_sound': True, 'stop_ms': 141.2, 'noticed_ms': 120.0, 'dropped_ms': 800, 'heard_share': 0.519}
+{'trial': 24, 'kind': 'interrupt', 'after_s': 1.19, 'stopped': True, 'over_sound': True, 'stop_ms': 100.7, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.267}
+{'trial': 25, 'kind': 'interrupt', 'after_s': 1.55, 'stopped': True, 'over_sound': True, 'stop_ms': 80.8, 'noticed_ms': 60.0, 'dropped_ms': 800, 'heard_share': 0.446}
+{'trial': 26, 'kind': 'interrupt', 'after_s': 1.83, 'stopped': True, 'over_sound': True, 'stop_ms': 121.2, 'noticed_ms': 100.0, 'dropped_ms': 800, 'heard_share': 0.49}
+{'trial': 27, 'kind': 'interrupt', 'after_s': 2.12, 'stopped': True, 'over_sound': True, 'stop_ms': 101.1, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.486}
+
+== barge-in: caller's first sound to the agent's last, 28 trials, on 8 logical CPUs that share physical cores with other work ==
+0 trials left out: the agent was in a pause or had just finished when the caller began, so there was no sound to stop
+quiet within 300 ms in 28 of the other 28 (95% interval 88% to 100%), median 101 ms, worst 141 ms, never stopped 0
+typical share of the wait: noticing it took a median of 80 ms
+$ ./vl -m p16_agent barge --name barge_repeat
+{'trial': 28, 'kind': 'interrupt', 'after_s': 1.93, 'stopped': True, 'over_sound': True, 'stop_ms': 140.5, 'noticed_ms': 120.0, 'dropped_ms': 800, 'heard_share': 0.506}
+{'trial': 29, 'kind': 'interrupt', 'after_s': 1.84, 'stopped': True, 'over_sound': True, 'stop_ms': 100.6, 'noticed_ms': 80.0, 'dropped_ms': 800, 'heard_share': 0.45}
+{'trial': 30, 'kind': 'mm-hmm', 'after_s': 1.1, 'stopped': True, 'over_sound': True}
+{'trial': 31, 'kind': 'okay', 'after_s': 1.18, 'stopped': True, 'over_sound': True}
+{'trial': 32, 'kind': 'cough', 'after_s': 1.14, 'stopped': False, 'over_sound': True}
+{'trial': 33, 'kind': 'mm-hmm', 'after_s': 0.94, 'stopped': True, 'over_sound': True}
+{'trial': 34, 'kind': 'okay', 'after_s': 2.42, 'stopped': True, 'over_sound': True}
+{'trial': 35, 'kind': 'cough', 'after_s': 1.83, 'stopped': False, 'over_sound': True}
+{'trial': 36, 'kind': 'mm-hmm', 'after_s': 0.71, 'stopped': True, 'over_sound': True}
+{'trial': 37, 'kind': 'okay', 'after_s': 1.93, 'stopped': True, 'over_sound': True}
+{'trial': 38, 'kind': 'cough', 'after_s': 1.06, 'stopped': False, 'over_sound': True}
+{'trial': 39, 'kind': 'mm-hmm', 'after_s': 1.9, 'stopped': True, 'over_sound': True}
+
+== barge-in: caller's first sound to the agent's last, 30 trials, on 8 logical CPUs that share physical cores with other work ==
+0 trials left out: the agent was in a pause or had just finished when the caller began, so there was no sound to stop
+quiet within 300 ms in 30 of the other 30 (95% interval 89% to 100%), median 101 ms, worst 141 ms, never stopped 0
+typical share of the wait: noticing it took a median of 80 ms
+should not stop the agent: cough   stopped it 0 of 3
+should not stop the agent: mm-hmm  stopped it 4 of 4
+should not stop the agent: okay    stopped it 3 of 3
+$ ./vl -m p16_agent barge --name barge_repeat
+{'trial': 40, 'kind': 'okay', 'after_s': 2.45, 'stopped': True, 'over_sound': True}
+{'trial': 41, 'kind': 'cough', 'after_s': 1.01, 'stopped': False, 'over_sound': True}
+
+== barge-in: caller's first sound to the agent's last, 30 trials, on 8 logical CPUs that share physical cores with other work ==
+0 trials left out: the agent was in a pause or had just finished when the caller began, so there was no sound to stop
+quiet within 300 ms in 30 of the other 30 (95% interval 89% to 100%), median 101 ms, worst 141 ms, never stopped 0
+typical share of the wait: noticing it took a median of 80 ms
+should not stop the agent: cough   stopped it 0 of 4
+should not stop the agent: mm-hmm  stopped it 4 of 4
+should not stop the agent: okay    stopped it 4 of 4

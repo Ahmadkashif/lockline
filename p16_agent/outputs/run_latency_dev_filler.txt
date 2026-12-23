@@ -1,0 +1,34 @@
+$ ./vl -m p16_agent latency --name dev_filler --split dev --config tuned --filler on --limit 6
+dev_filler: 6 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': True, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 51%, load 10.3
+d01  quote right  worst stall 55 ms  answers in ms: 2923 4636 4145 5266
+d02  quote right  worst stall 42 ms  answers in ms: 2403 3539 4933 5415
+d03  quote right  worst stall 49 ms  answers in ms: 2424 3707 4364 4680
+d04  quote right  worst stall 59 ms  answers in ms: 2374 5018 7268 9587
+after: cores0-7 busy 49%, load 12.9
+
+== dev_filler: last word to first audible answer, 16 turns in 4 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4500 ms  (95% interval 4035 to 5018)
+p95   7847 ms  (95% interval 5054 to 9587)
+with a ready-made sentence: it starts at p50 942 ms, in 16 turns. The times above are for the real answer after it
+quotes right 4 of 4 (95% interval 51% to 100%), addresses right 2 of 4
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 59 ms, 2 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name dev_filler --split dev --config tuned --filler on --limit 6
+dev_filler: 2 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': True, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 53%, load 12.7
+d05  quote right  worst stall 40 ms  answers in ms: 3622 3103 4977 5878
+d06  quote right  worst stall 36 ms  answers in ms: 4299 3828 5440 5039
+after: cores0-7 busy 46%, load 11.4
+
+== dev_filler: last word to first audible answer, 24 turns in 6 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4500 ms  (95% interval 4254 to 5018)
+p95   7059 ms  (95% interval 5393 to 9587)
+with a ready-made sentence: it starts at p50 927 ms, in 24 turns. The times above are for the real answer after it
+quotes right 6 of 6 (95% interval 61% to 100%), addresses right 4 of 6
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 59 ms, 2 over 50 ms. Lost frames 0, tasks left over 0
+all calls done

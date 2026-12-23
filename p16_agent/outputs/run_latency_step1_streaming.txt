@@ -1,0 +1,32 @@
+$ ./vl -m p16_agent latency --name step1_streaming --split dev --limit 6 --config baseline --streaming on
+step1_streaming: 6 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 30, 'early': 'none', 'streaming': True, 'first_piece': 'sentence', 'trim': False, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 38%, load 4.9
+d01  quote right  worst stall 16 ms  answers in ms: 3139 5142 6579 4663
+d02  quote right  worst stall 13 ms  answers in ms: 3180 4748 6204 4733
+d03  quote right  worst stall 8 ms  answers in ms: 3081 4776 6017 4276
+d04  quote right  worst stall 7 ms  answers in ms: 3211 4964 6120 5624
+after: cores0-7 busy 38%, load 4.7
+
+== step1_streaming: last word to first audible answer, 16 turns in 4 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4762 ms  (95% interval 4720 to 5053)
+p95   6298 ms  (95% interval 6063 to 6579)
+quotes right 4 of 4 (95% interval 51% to 100%), addresses right 2 of 4
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 16 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name step1_streaming --split dev --limit 6 --config baseline --streaming on
+step1_streaming: 2 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 30, 'early': 'none', 'streaming': True, 'first_piece': 'sentence', 'trim': False, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 52%, load 6.2
+d05  quote right  worst stall 11 ms  answers in ms: 3700 5952 7849 6493
+d06  quote right  worst stall 18 ms  answers in ms: 4638 6216 7574 5784
+after: cores0-7 busy 54%, load 6.6
+
+== step1_streaming: last word to first audible answer, 24 turns in 6 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   5053 ms  (95% interval 4748 to 5952)
+p95   7424 ms  (95% interval 6202 to 7849)
+quotes right 6 of 6 (95% interval 61% to 100%), addresses right 4 of 6
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 18 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+all calls done

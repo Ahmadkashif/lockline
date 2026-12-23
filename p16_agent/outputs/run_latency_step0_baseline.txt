@@ -1,0 +1,32 @@
+$ ./vl -m p16_agent latency --name step0_baseline --split dev --limit 6 --config baseline
+step0_baseline: 6 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 30, 'early': 'none', 'streaming': False, 'first_piece': 'sentence', 'trim': False, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 38%, load 4.1
+d01  quote right  worst stall 10 ms  answers in ms: 3560 4902 6198 5243
+d02  quote right  worst stall 9 ms  answers in ms: 3279 4628 6404 5132
+d03  quote right  worst stall 7 ms  answers in ms: 3161 4775 5837 4841
+d04  quote right  worst stall 10 ms  answers in ms: 3191 4865 6079 5763
+after: cores0-7 busy 38%, load 4.9
+
+== step0_baseline: last word to first audible answer, 16 turns in 4 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   4883 ms  (95% interval 4808 to 5072)
+p95   6250 ms  (95% interval 5927 to 6404)
+quotes right 4 of 4 (95% interval 51% to 100%), addresses right 2 of 4
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 10 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+not finished: run the same command again
+$ ./vl -m p16_agent latency --name step0_baseline --split dev --limit 6 --config baseline
+step0_baseline: 2 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 800, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 30, 'early': 'none', 'streaming': False, 'first_piece': 'sentence', 'trim': False, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 52%, load 3.9
+d05  quote right  worst stall 10 ms  answers in ms: 4078 5992 7828 6872
+d06  quote right  worst stall 11 ms  answers in ms: 5776 6676 7114 6558
+after: cores0-7 busy 51%, load 6.4
+
+== step0_baseline: last word to first audible answer, 24 turns in 6 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   5503 ms  (95% interval 4841 to 6199)
+p95   7077 ms  (95% interval 6180 to 7828)
+quotes right 6 of 6 (95% interval 61% to 100%), addresses right 4 of 6
+fixed sentence used in 0 turns, early work thrown away 0 times, turns without an answer 0
+event loop: worst delay 11 ms, 0 over 50 ms. Lost frames 0, tasks left over 0
+all calls done

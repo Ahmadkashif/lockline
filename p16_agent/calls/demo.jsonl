@@ -1,0 +1,1 @@
+{"id": "x01", "hour": 15, "opening": "Hi, I'm locked out, it's a car.", "address": "I'm at 92 Cinder Lane.", "place": "It's my car.", "lock": "It's a standard key.", "after": "Okay, that works. Thank you.", "truth": {"address": "92 Cinder Lane", "place": "car", "lock": "chip key", "price": 140, "callback": 10}}

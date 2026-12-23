@@ -1,0 +1,24 @@
+$ ./vl -m p16_agent probe --stage windows
+== windows, each alone, on 8 logical CPUs that share physical cores with other work ==
+cores0-7 busy 60%, load 7.8
+whisper base.en reading 30 s: median  1479 ms  worst  2097 ms  word for word 45 of 50  looped and read again 0
+    said "I'm at 214 Tamarind Street."  heard "I'm at 214 Tamron Street."
+    said '1450 Harbor Mill Drive.'  heard '1,450 harbour mill drive.'
+    said "It's 33 Fennel Lane, unit 6."  heard "It's 33-fennel lane unit 6."
+    said 'I have a push button fob.'  heard 'Have a push button, FOB.'
+whisper base.en reading 10 s: median   417 ms  worst  3822 ms  word for word 43 of 50  looped and read again 3
+    said "I'm at 214 Tamarind Street."  heard "I'm at 214 Tamron Street."
+    said "Hello, I can't get into my house."  heard "Hello, it can't get into my house."
+    said '1450 Harbor Mill Drive.'  heard '1,450 harbour mill drive.'
+    said 'I need someone to open my apartment.'  heard 'Need someone to open my apartment.'
+whisper tiny.en reading 30 s: median   531 ms  worst   712 ms  word for word 41 of 50  looped and read again 0
+    said "Hi, I'm locked out, it's a car."  heard "High and locked out, it's a car."
+    said "I'm at 214 Tamarind Street."  heard "I'm at 214 Tamron Street."
+    said 'I locked my keys in my truck.'  heard 'The locked my keys and my truck.'
+    said 'I need someone to open my apartment.'  heard 'You need someone to open my apartment.'
+whisper tiny.en reading 10 s: median   216 ms  worst   311 ms  word for word 41 of 50  looped and read again 0
+    said "Hi, I'm locked out, it's a car."  heard "High and locked out, it's a car."
+    said "I'm at 214 Tamarind Street."  heard "I'm at 214 Tamron Street."
+    said 'I need someone to open my apartment.'  heard 'It needs someone to open my apartment.'
+    said "It's 33 Fennel Lane, unit 6."  heard "It's 33 Final Lane Unit 6."
+cores0-7 busy 39%, load 12.1
