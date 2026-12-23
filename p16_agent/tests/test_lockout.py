@@ -57,7 +57,7 @@ def test_every_fixed_sentence_passes_its_own_check():
         ticket = Ticket(hour=22)
         for _ in range(9):
             step = next_step(ticket, "Okay.")
-            assert allowed(step, step.fixed), step
+            assert step.fixed_only or allowed(step, step.fixed), step
             ticket.place, ticket.lock = ticket.place or place, ticket.lock or lock
             ticket.address = ticket.address or "87 Lantern Court, unit 3"
 
@@ -80,3 +80,18 @@ def test_addresses_as_whisper_writes_them(heard, address):
 
 def test_unheard_speech_is_asked_again():
     assert next_step(Ticket(), "  ").kind == "again"
+
+
+def test_a_missing_address_is_never_claimed():
+    """Found after the test run: the agent said "we have you at the address you gave" with no address saved."""
+    ticket = Ticket(hour=14)
+    for text in ("I'm locked out of my shop.", "Somewhere on the corner.", "On the corner, I said.", "It's a deadbolt."):
+        step = next_step(ticket, text)
+    assert step.kind == "quote" and ticket.address is None
+    step = next_step(ticket, "Okay, that works.")
+    assert step.kind == "confirm" and ticket.closed
+    assert "will confirm it when they call you back" in step.fixed and "you gave" not in step.fixed + step.task
+    assert not allowed(step, "Thanks, we have you at the address you gave. Goodbye.")      # so the fixed sentence is spoken
+    assert ticket.line().startswith("ADDRESS MISSING")
+    ticket.address = "9 Quarry Road"
+    assert ticket.line().startswith("9 Quarry Road")

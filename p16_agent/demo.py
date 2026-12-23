@@ -24,7 +24,7 @@ def run(config, save: str, audio: bool, interrupt_after_s: float = INTERRUPT_AFT
     agent, _ = play_call(DEMO_CALL, config, interrupt_after_s, save)
     turns = [asdict(t) for t in agent.turns]
     truth = load_calls("demo")[0]["truth"]
-    print(f"\njob ticket: {agent.dialogue.ticket.address}, {agent.dialogue.ticket.place}, {agent.dialogue.ticket.lock}, "
+    print(f"\njob ticket: {agent.dialogue.ticket.line()}, "
           f"quote and callback {'right' if quote_right(turns, truth) else 'WRONG'} ({truth['price']} dollars, {truth['callback']} minutes)")
     print("\nwhere the time went, from the caller's last word:")
     for trace, turn in zip(agent.turns, turns):

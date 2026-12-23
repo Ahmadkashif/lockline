@@ -46,7 +46,7 @@ The official run: load 6.9 to 15.6. One of the 20 calls (t20) overlapped extra p
 **What the repeat shows: shared CPUs can double a voice agent's response time.** Nothing changed but the neighbours. On the 77 turns that match one to one, the median turn came 2.1 s sooner, and 76 of the 77 were faster. All three model stages got faster together. The machine's state during the repeat is in `p16_agent/outputs/run_repeat_machine.txt`. It is one repeat, run in two sittings (18 calls, then 2).
 
 - **Where the time goes** in a middle turn, official then repeat: speech to text 560 and 242 ms, the model's first clause 1186 and 452 ms, the voice's first clause 2082 and 940 ms. The 865 ms wait for the end of the turn runs at the same time as that work.
-- **Two official calls ended with no address saved.** Whisper wrote "515, Saffron Boulevard" and "4,310 anchorway", and the address rule matched neither. The agent asked once more, then went on. It still said "we have you at the address you gave". That is a real bug. I left it in, because it was found on the test calls. The third address had one wrong word.
+- **Two official calls ended with no address saved.** Whisper wrote "515, Saffron Boulevard" and "4,310 anchorway", and the address rule matched neither. The rule stays as it is, because changing it for these two would be tuning on the test calls. The third address had one wrong word. What the agent said to those two callers was false, and that is fixed: see [Changed after the test run](#changed-after-the-test-run).
 
 **Interruptions**
 
@@ -60,6 +60,12 @@ The official run: load 6.9 to 15.6. One of the 20 calls (t20) overlapped extra p
 In 9 trials of the first run the agent was already silent when the caller began, so there was nothing to stop. My first count called those wins. Now each trial waits until the agent is audible.
 
 ![Waterfall](p16_agent/outputs/waterfall.png)
+
+## Changed after the test run
+
+**One sentence.** When no address was saved, the agent still told the caller "we have you at the address you gave". Now it says: "I don't have your address yet. The locksmith will confirm it when they call you back." The model may not reword it. The job ticket says ADDRESS MISSING. A test covers this.
+
+**No timing or quote number on this page depends on it.** All of them come from the saved runs, made before the change, and I did not run the calls again. The change affects only the goodbye in calls with no saved address. Those were 2 of the 81 official turns and 1 of the 80 repeat turns. Quote accuracy looks only at the price step. The address counts don't change, because the rule that finds an address did not change.
 
 ## What made it faster
 

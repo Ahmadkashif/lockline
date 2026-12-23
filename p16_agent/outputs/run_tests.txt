@@ -1,7 +1,7 @@
 $ ./vl -m pytest p16_agent -q -rx
-..................................................................x..x.. [ 97%]
-..                                                                       [100%]
+...................................................................x..x. [ 96%]
+...                                                                      [100%]
 =========================== short test summary info ============================
 XFAIL p16_agent/tests/test_results.py::test_voice_to_voice_p50 - missed: p50 is 4156 ms on the 20 test calls, at load 7 to 16. Making the first clause's sound took 2082 ms of it. The repeat with other builds paused gave 1955 ms, but the first run is the official one
 XFAIL p16_agent/tests/test_results.py::test_no_stall - missed: the event loop woke up more than 50 ms late 19 times in 20 test calls, 115 ms at worst. The repeat with other builds paused had none over 50 ms, 31 ms at worst, but the first run is the official one
-72 passed, 2 xfailed in 42.66s
+73 passed, 2 xfailed in 41.59s

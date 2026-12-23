@@ -70,7 +70,7 @@ def play_call(call_id: str, config, interrupt_after_s: float | None, save: str |
     agent, caller = asyncio.run(run_call(call, models, config, interrupt_after_s, printer, printer.ready))
     models.close()
     ticket = agent.dialogue.ticket
-    print(f"ticket: {ticket.address}, {ticket.place}, {ticket.lock}")
+    print(f"ticket: {ticket.line()}")
     for stop, began in zip(agent.barge_ins, caller.interruptions):
         print(f"barge-in: quiet {(stop['last_sound'] - began) * 1000:.0f} ms after the caller's first sound")
     print(f"event loop: worst delay {agent.heartbeat.worst_ms:.0f} ms, {len(agent.heartbeat.stalls)} over 50 ms; deepest speaker queue {agent.line.deepest * 20} ms; tasks left over {len(agent.orphans)}")

@@ -24,6 +24,7 @@ NIGHT_STARTS_HOUR, NIGHT_ENDS_HOUR = 21, 7
 CALLBACK_MINUTES = {"car": 10, "home": 15, "business": 20}
 CALLBACK_WITHOUT_PRICE = 30
 MAX_ASKS = 2
+ADDRESS_MISSING = "ADDRESS MISSING, confirm it on the callback"
 
 CHOICES = {"car": ("standard key", "chip key", "keyless fob"), "home": ("standard lock", "deadbolt", "smart lock"),
            "business": ("standard lock", "deadbolt", "smart lock")}
@@ -55,6 +56,10 @@ class Ticket:
     warned: bool = False
     closed: bool = False
 
+    def line(self) -> str:
+        """What the locksmith reads. A missing address is said out loud, never left blank."""
+        return f"{self.address or ADDRESS_MISSING}, {self.place}, {self.lock}"
+
 
 @dataclass(frozen=True)
 class Step:
@@ -64,6 +69,7 @@ class Step:
     fixed: str                                  # spoken when the model gets it wrong
     must_say: tuple = ()                        # numbers a complete reply contains
     urgent: str = ""                            # said first, word for word, never by the model
+    fixed_only: bool = False                    # the model may not word this one
 
 
 def _lock(text: str, place: str | None) -> str | None:
@@ -129,7 +135,7 @@ def next_step(ticket: Ticket, text: str) -> Step:
     if TRAPPED.search(text) and ticket.place == "car" and not ticket.warned:
         ticket.warned, urgent = True, EMERGENCY
     step = _decide(ticket)
-    return Step(step.kind, step.task, step.facts, step.fixed, step.must_say, urgent)
+    return Step(step.kind, step.task, step.facts, step.fixed, step.must_say, urgent, step.fixed_only)
 
 
 def _decide(ticket: Ticket) -> Step:
@@ -139,7 +145,10 @@ def _decide(ticket: Ticket) -> Step:
     basis = (ticket.place, ticket.lock)
     if ticket.quoted == basis:
         ticket.closed = True
-        where = ticket.address or "the address you gave"
+        if ticket.address is None:              # never tell a caller we have an address that was not saved
+            fixed = "I don't have your address yet. The locksmith will confirm it when they call you back. Thanks for calling."
+            return Step("confirm", "Task: say the locksmith will confirm the address on the callback, and say goodbye.", "", fixed, fixed_only=True)
+        where = ticket.address
         return Step("confirm", f"Task: confirm the address and say goodbye. Facts: address {where}.", where, f"Got it, {where}. Thanks for calling.")
     ticket.quoted = basis
     cost, minutes = price(ticket), callback_minutes(ticket)
@@ -152,8 +161,8 @@ def _decide(ticket: Ticket) -> Step:
 
 
 def allowed(step: Step, piece: str) -> bool:
-    """May this piece be spoken? Only if every number in it comes from the facts."""
-    return not unsupported(piece, step.facts)
+    """May this piece be spoken? Only if every number in it comes from the facts, and the step lets the model speak."""
+    return not step.fixed_only and not unsupported(piece, step.facts)
 
 
 class LockoutDialogue:

@@ -207,7 +207,7 @@ def test_the_demo_prints_a_waterfall_for_every_answer(monkeypatch, capsys):
     from p16_agent.trace import TurnTrace
 
     turn = TurnTrace(1, 10.0, 10.2, 10.8, 10.5, 10.6, 10.9, 11.9, 12.0, step="quote", said="75 dollars, 10 minutes")
-    ticket = SimpleNamespace(address="92 Cinder Lane", place="car", lock="chip key")
+    ticket = SimpleNamespace(line=lambda: "92 Cinder Lane, car, chip key")
     agent = SimpleNamespace(turns=[turn], dialogue=SimpleNamespace(ticket=ticket))
     monkeypatch.setattr(demo, "play_call", lambda *args: (agent, None))
     demo.run(None, "unused.wav", audio=False)
