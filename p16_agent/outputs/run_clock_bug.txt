@@ -1,0 +1,31 @@
+# Kept on purpose: a bug found by reading this table. The baseline waits 800 ms, but the log says 433.
+# Frames that arrived during the greeting were dropped, so the stream clock ran behind. First-sound times use another clock and are right.
+$ ./vl -m p16_agent waterfall --names dev_baseline dev_streaming dev_tuned
+
+dev_baseline: p50 5636 ms, p95 6912 ms, 28 turns
+  waiting for the end of the turn  from      0 to    433 ms      433 ms
+  speech to text                   from    433 to   1969 ms     1535 ms
+  model, first piece               from   1969 to   3300 ms     1331 ms
+  voice, first piece               from   3300 to   5300 ms     2001 ms
+  into the speaker                 from   5300 to   5636 ms      335 ms
+
+dev_streaming: p50 5370 ms, p95 7038 ms, 28 turns
+  waiting for the end of the turn  from      0 to    433 ms      433 ms
+  speech to text                   from    433 to   1963 ms     1529 ms
+  model, first piece               from   1963 to   3139 ms     1176 ms
+  voice, first piece               from   3139 to   5026 ms     1887 ms
+  into the speaker                 from   5026 to   5370 ms      344 ms
+
+dev_tuned: p50 2738 ms, p95 3983 ms, 31 turns
+  waiting for the end of the turn  from      0 to    425 ms      425 ms
+  speech to text                   from    145 to    632 ms      486 ms
+  model, first piece               from    632 to   1291 ms      660 ms
+  voice, first piece               from   1291 to   2697 ms     1406 ms
+  into the speaker                 from   2697 to   2738 ms       41 ms
+
+event loop: worst delay 22 ms, 0 over 50 ms. Lost frames 88, tasks left over 0
+event loop: worst delay 22 ms, 0 over 50 ms. Lost frames 154, tasks left over 0
+event loop: worst delay 29 ms, 0 over 50 ms. Lost frames 88, tasks left over 0
+event loop: worst delay 29 ms, 0 over 50 ms. Lost frames 154, tasks left over 0
+event loop: worst delay 14 ms, 0 over 50 ms. Lost frames 28, tasks left over 0
+event loop: worst delay 19 ms, 0 over 50 ms. Lost frames 56, tasks left over 0

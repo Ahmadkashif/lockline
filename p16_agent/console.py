@@ -7,7 +7,7 @@ from pathlib import Path
 
 import soundfile
 
-from p16_agent import SAMPLE_RATE_HZ, SHARED_CORES
+from p16_agent import FRAME_MS, SAMPLE_RATE_HZ, SHARED_CORES
 from p16_agent.agent import State
 
 BAR_MS = 60                             # one character in the text waterfall
@@ -48,7 +48,7 @@ class LivePrinter:
         self.agent = agent
 
     def __call__(self, kind: str, data) -> None:
-        now = self.agent.line.ticks * 0.02
+        now = self.agent.line.played_frames * FRAME_MS / 1000
         if kind == "state" and data is State.INTERRUPTED:
             print(f"{now:6.1f} s  [interrupted: the agent goes quiet]")
         elif kind == "turn":
@@ -61,7 +61,7 @@ def play_call(call_id: str, config, interrupt_after_s: float | None, save: str |
     from p16_agent.caller import load_calls, prepare
     from p16_agent.session import Models, run_call
 
-    call = next(c for c in load_calls("dev" if call_id.startswith("d") else "test") if c["id"] == call_id)
+    call = next(c for c in load_calls({"d": "dev", "t": "test", "x": "demo"}[call_id[0]]) if c["id"] == call_id)
     prepare([call])
     models, printer = Models(config), LivePrinter()
     print(f"call {call_id}, simulated caller, invented prices, on {SHARED_CORES}" + (f", fault: {config.inject}" if config.inject else ""))
@@ -77,3 +77,33 @@ def play_call(call_id: str, config, interrupt_after_s: float | None, save: str |
         soundfile.write(save, agent.line.stereo(), SAMPLE_RATE_HZ)
     sys.stdout.flush()
     return agent, caller
+
+
+def live(config, hour: int, input_device, output_device, headphones: bool) -> None:
+    """The owner's own voice, through the real microphone. Never used in the build."""
+    from dataclasses import replace as changed
+
+    from p16_agent.agent import Agent, Settings
+    from p16_agent.ears import TurnEars
+    from p16_agent.line import SoundCard
+    from p16_agent.lockout import LockoutDialogue
+    from p16_agent.session import Models
+
+    models, printer, line = Models(config), LivePrinter(), SoundCard(input_device, output_device)
+    settings = Settings(config.streaming, config.early, config.queue_size)
+    if not headphones:
+        print("no --headphones: interrupting is off, because the agent would hear itself and stop")
+        settings = changed(settings, cancel_on_barge_in=False)
+    agent = Agent(line, TurnEars(config.vad, config.stop_ms, config.pause_ms), models.stt, models.brain, models.voice,
+                  LockoutDialogue(hour), settings, models.filler if config.filler else b"")
+
+    def tell(kind, data):
+        printer(kind, data)
+        if kind == "answered" and data.step == "confirm":
+            line.hang_up()
+    agent.tell, printer.agent = tell, agent
+    try:
+        asyncio.run(agent.run(models.greeting))
+    except KeyboardInterrupt:
+        print("stopped")
+    models.close()

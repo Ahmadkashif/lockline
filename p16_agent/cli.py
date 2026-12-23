@@ -37,6 +37,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="p16_agent", description="Lockline: a locksmith's phone line in raw asyncio.")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("fetch", help="download the models and record their hashes")
+    p = sub.add_parser("demo", help="one call with an interruption, then where the time went")
+    p.add_argument("--no-audio", action="store_true")
+    p.add_argument("--save", default="p16_agent/outputs/demo_call.wav", metavar="WAV")
+    p.add_argument("--interrupt-after", type=float, default=1.6, metavar="S", help="seconds into the quote")
+    p.add_argument("--inject", choices=INJECTIONS, default="")
+    add_knobs(p)
+    p = sub.add_parser("live", help="your own microphone. Wear headphones")
+    p.add_argument("--headphones", action="store_true", help="say that you wear them: turns interrupting on")
+    p.add_argument("--input", help="sound device for the microphone")
+    p.add_argument("--output", help="sound device for the speaker")
+    p.add_argument("--hour", type=int, default=14, help="hour of the day, for the night fee")
+    add_knobs(p)
     p = sub.add_parser("probe", help="time each model stage alone")
     p.add_argument("--stage", choices=("tts", "stt", "llm", "voices"), required=True)
     p.add_argument("--threads", type=int, nargs="+", default=[4])
@@ -91,6 +103,12 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "fetch":
         from p16_agent.fetch import fetch
         fetch()
+    elif args.command == "demo":
+        from p16_agent.demo import run
+        run(config_from(args), args.save, not args.no_audio, args.interrupt_after)
+    elif args.command == "live":
+        from p16_agent.console import live
+        live(config_from(args), args.hour, args.input, args.output, args.headphones)
     elif args.command == "probe":
         from p16_agent.probe import run
         run(args.stage, args.threads, args.repeats)

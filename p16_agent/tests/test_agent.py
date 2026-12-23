@@ -166,3 +166,34 @@ def test_agent_is_small_and_generic():
 def test_only_one_place_opens_a_sound_device():
     users = [p.name for p in PACKAGE_DIR.glob("*.py") if "import sounddevice" in p.read_text()]
     assert users == ["line.py"]
+
+
+def test_no_frame_is_lost_during_the_greeting():
+    """Lost frames made the stream clock run behind, and an 800 ms wait looked like 433 ms."""
+    agent = build(stop_ms=600)
+
+    async def main():
+        async def caller():
+            await asyncio.sleep(2.0)
+            agent.caller_stopped_at = (lambda end: lambda: end)(agent.line.say(tone(0.6))[1])
+            await asyncio.sleep(2.5)
+            agent.line.hang_up()
+        await asyncio.gather(agent.run(greeting=tone(1.5)), caller())
+    asyncio.run(main())
+    trace = agent.turns[0]
+    assert agent.line.lost == 0
+    assert 0.55 <= trace.t_eot_decision - trace.t_speech_end <= 0.9
+
+
+def test_the_greeting_can_be_interrupted():
+    agent = build()
+
+    async def main():
+        async def caller():
+            await asyncio.sleep(0.6)
+            agent.line.say(tone(0.6))
+            await asyncio.sleep(2.0)
+            agent.line.hang_up()
+        await asyncio.gather(agent.run(greeting=tone(4.0)), caller())
+    asyncio.run(main())
+    assert agent.barge_ins[0]["dropped_ms"] > 0 and len(agent.turns) == 1

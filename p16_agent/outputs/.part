@@ -1,0 +1,17 @@
+$ ./vl -m p16_agent latency --name dev_tuned --split dev --config tuned
+dev_tuned: 6 calls to go, on 8 logical CPUs that share physical cores with other work
+{'vad': 'silero', 'stop_ms': 500, 'pause_ms': 200, 'stt': 'base.en', 'stt_window_s': 10, 'early': 'all', 'streaming': True, 'first_piece': 'clause', 'trim': True, 'voice_model': 'full', 'queue_size': 2, 'filler': False, 'threads_stt': 4, 'threads_llm': 4, 'threads_tts': 4, 'inject': ''}
+before: cores0-7 busy 39%, load 5.5
+d05  quote right  worst stall 19 ms  answers in ms: 1843 2383 3317 3635
+d06  quote right  worst stall 11 ms  answers in ms: 2738 2668 3139 3839
+d07  quote right  worst stall 9 ms  answers in ms: 1867 2407 2573 3187
+d08  quote right  worst stall 9 ms  answers in ms: 2767 2532 3355
+after: cores0-7 busy 38%, load 5.6
+
+== dev_tuned: last word to first audible answer, 31 turns in 8 calls, on 8 logical CPUs that share physical cores with other work ==
+p50   2738 ms  (95% interval 2626 to 2881)
+p95   3983 ms  (95% interval 3452 to 4166)
+quotes right 8 of 8 (95% interval 68% to 100%), addresses right 6 of 8
+fixed sentence used in 2 turns, early work thrown away 1 times, turns without an answer 0
+event loop: worst delay 19 ms, 0 over 50 ms. Lost frames 56, tasks left over 0
+not finished: run the same command again

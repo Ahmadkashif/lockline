@@ -34,6 +34,8 @@ SHOTS = (
     ("Task: ask what kind of lock it is. Choices: standard, deadbolt, smart lock.", "Is it a standard lock, a deadbolt, or a smart lock?"),
     ("Task: give the price and the callback time. Facts: price 70 dollars, callback within 25 minutes.",
      "That will be 70 dollars, and the locksmith will call you back within 25 minutes."),
+    ("Task: say the locksmith will give the price on the callback. Facts: callback within 25 minutes.",
+     "I don't have a price for that one, but the locksmith will call you back within 25 minutes and give it to you."),
     ("Task: confirm the address and say goodbye. Facts: address 19 Rowan Close.", "Thanks, we have you at 19 Rowan Close. Goodbye."),
 )
 

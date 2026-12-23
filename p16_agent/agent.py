@@ -63,7 +63,7 @@ class Agent:
         self.state, self.reply, self.turns, self.barge_ins = State.LISTENING, None, [], []
         self.heartbeat = Heartbeat()
         self.recent: list[bytes] = []               # frames from the start of this turn, or the last 300 ms
-        self.turn_open, self.wasted, self.group = False, 0, None
+        self.turn_open, self.wasted, self.group, self.greeting = False, 0, None, None
         self.caller_stopped_at: Callable[[], float | None] = lambda: None     # the simulator knows the exact time
 
     # ---- the life of a call ------------------------------------------------------------------
@@ -74,15 +74,20 @@ class Agent:
             self.group = group
             background = [group.create_task(self.line.run(), name="line"), group.create_task(self.heartbeat.run(), name="heartbeat")]
             try:
-                if greeting:
-                    await self.line.play(greeting)
-                    await self.line.drain()
-                self.tell("ready", None)
-                await self._listen()
+                self.greeting = group.create_task(self._greet(greeting), name="greeting")
+                await self._listen()                # from the first frame: a frame nobody reads makes the clock wrong
             finally:
                 await self._cancel_reply()
-                for task in background:
+                for task in (*background, self.greeting):
                     task.cancel()
+
+    async def _greet(self, greeting: bytes) -> None:
+        if greeting:
+            self._set(State.SPEAKING)
+            await self.line.play(greeting)
+            await self.line.drain()
+            self._set(State.LISTENING)
+        self.tell("ready", None)
 
     async def _listen(self) -> None:
         async for frame in self.line.frames():
@@ -148,6 +153,7 @@ class Agent:
             return
         self._set(State.INTERRUPTED)
         dropped = self.line.flush()                 # first go quiet, then clean up
+        self.greeting.cancel()                      # does nothing once the greeting is over
         await self._cancel_reply(undo=False)
         dropped += self.line.flush()                # anything a task added while it was being stopped
         if reply:
